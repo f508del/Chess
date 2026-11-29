@@ -24,7 +24,7 @@ TEST_CASE("Testing the logic around castling")
         
         CHECK(testHarness.lastKindOfPieceMoved() == Chess::PieceType::KING);
         CHECK(testHarness.lastKindOfPiecePlaced() == Chess::PieceType::ROOK);
-        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare('e',1), ChessSquare('g',1)));
+        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare(File::E,Rank::R1), ChessSquare(File::G,Rank::R1)));
     }
     
     SECTION("Will accept a request to castle queen side, happy path")
@@ -36,7 +36,7 @@ TEST_CASE("Testing the logic around castling")
         
         CHECK(testHarness.lastKindOfPieceMoved() == Chess::PieceType::KING);
         CHECK(testHarness.lastKindOfPiecePlaced() == Chess::PieceType::ROOK);
-        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare('e',1), ChessSquare('c',1)));
+        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare(File::E,Rank::R1), ChessSquare(File::C,Rank::R1)));
     }
     
     SECTION("Verify that rook was actually automoved when castle request comes in.")
@@ -47,7 +47,7 @@ TEST_CASE("Testing the logic around castling")
         testHarness.chessEngine().runChessEngine();
         
         CHECK(testHarness.lastKindOfPieceMoved() == Chess::PieceType::ROOK);
-        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare('f',1), ChessSquare('e',1)));
+        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare(File::F,Rank::R1), ChessSquare(File::E,Rank::R1)));
     }
     
     SECTION("Checking that we cannot castle if it is not the kings first move")
