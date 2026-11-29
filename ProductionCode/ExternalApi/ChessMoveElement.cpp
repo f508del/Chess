@@ -9,15 +9,6 @@
 
 using namespace Chess;
 
-MoveElement::MoveElement()
-: action_(MoveElementAction::NO_ACTION)
-, square_()
-, affiliation_(PieceAffiliation::WHITE_PIECE)
-, type_(PieceType::NONE)
-{
-    
-}
-
 MoveElement::MoveElement(const MoveElementAction& action, const ChessSquare& square, const PieceAffiliation& affiliation, const PieceType& type)
 : action_(action)
 , square_(square)

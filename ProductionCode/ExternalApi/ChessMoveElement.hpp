@@ -18,7 +18,7 @@ namespace Chess
 struct MoveElement
 {
 public:
-    MoveElement();
+    MoveElement() = delete;
     MoveElement(const MoveElementAction& action, const ChessSquare& square, const PieceAffiliation& affiliation, const PieceType& type);
    
     MoveElementAction action_;
