@@ -22,8 +22,8 @@ TEST_CASE("Testing the external system that chess moves are displayed as intende
         FakeTerminalWrapper terminalWrapper;
         StringBasedOutputSystem outputSystem(terminalWrapper);
         std::list<MoveElement> elements;
-        elements.push_back(MoveElement(MoveElementAction::REMOVE_PIECE, ChessSquare('a',2), PieceAffiliation::WHITE_PIECE, PieceType::PAWN));
-        elements.push_back(MoveElement(MoveElementAction::PLACE_PIECE, ChessSquare('a',3), PieceAffiliation::WHITE_PIECE, PieceType::PAWN));
+        elements.push_back(MoveElement(MoveElementAction::REMOVE_PIECE, ChessSquare(File::A,Rank::R2), PieceAffiliation::WHITE_PIECE, PieceType::PAWN));
+        elements.push_back(MoveElement(MoveElementAction::PLACE_PIECE, ChessSquare(File::A,Rank::R3), PieceAffiliation::WHITE_PIECE, PieceType::PAWN));
         
         outputSystem.displayValidMoveToUser(elements);
         
@@ -35,8 +35,8 @@ TEST_CASE("Testing the external system that chess moves are displayed as intende
         FakeTerminalWrapper terminalWrapper;
         StringBasedOutputSystem outputSystem(terminalWrapper);
         std::list<MoveElement> elements;
-        elements.push_back(MoveElement(MoveElementAction::REMOVE_PIECE, ChessSquare('b',1), PieceAffiliation::WHITE_PIECE, PieceType::KNIGHT));
-        elements.push_back(MoveElement(MoveElementAction::PLACE_PIECE, ChessSquare('a',3), PieceAffiliation::WHITE_PIECE, PieceType::KNIGHT));
+        elements.push_back(MoveElement(MoveElementAction::REMOVE_PIECE, ChessSquare(File::B,Rank::R1), PieceAffiliation::WHITE_PIECE, PieceType::KNIGHT));
+        elements.push_back(MoveElement(MoveElementAction::PLACE_PIECE, ChessSquare(File::A,Rank::R3), PieceAffiliation::WHITE_PIECE, PieceType::KNIGHT));
         
         outputSystem.displayValidMoveToUser(elements);
         
@@ -48,8 +48,8 @@ TEST_CASE("Testing the external system that chess moves are displayed as intende
         FakeTerminalWrapper terminalWrapper;
         StringBasedOutputSystem outputSystem(terminalWrapper);
         std::list<MoveElement> elements;
-        elements.push_back(MoveElement(MoveElementAction::REMOVE_PIECE, ChessSquare('c',1), PieceAffiliation::WHITE_PIECE, PieceType::BISHOP));
-        elements.push_back(MoveElement(MoveElementAction::PLACE_PIECE, ChessSquare('b',2), PieceAffiliation::WHITE_PIECE, PieceType::BISHOP));
+        elements.push_back(MoveElement(MoveElementAction::REMOVE_PIECE, ChessSquare(File::C,Rank::R1), PieceAffiliation::WHITE_PIECE, PieceType::BISHOP));
+        elements.push_back(MoveElement(MoveElementAction::PLACE_PIECE, ChessSquare(File::B,Rank::R2), PieceAffiliation::WHITE_PIECE, PieceType::BISHOP));
         
         outputSystem.displayValidMoveToUser(elements);
         
@@ -61,8 +61,8 @@ TEST_CASE("Testing the external system that chess moves are displayed as intende
         FakeTerminalWrapper terminalWrapper;
         StringBasedOutputSystem outputSystem(terminalWrapper);
         std::list<MoveElement> elements;
-        elements.push_back(MoveElement(MoveElementAction::REMOVE_PIECE, ChessSquare('a',1), PieceAffiliation::WHITE_PIECE, PieceType::ROOK));
-        elements.push_back(MoveElement(MoveElementAction::PLACE_PIECE, ChessSquare('a',2), PieceAffiliation::WHITE_PIECE, PieceType::ROOK));
+        elements.push_back(MoveElement(MoveElementAction::REMOVE_PIECE, ChessSquare(File::A,Rank::R1), PieceAffiliation::WHITE_PIECE, PieceType::ROOK));
+        elements.push_back(MoveElement(MoveElementAction::PLACE_PIECE, ChessSquare(File::A,Rank::R2), PieceAffiliation::WHITE_PIECE, PieceType::ROOK));
         
         outputSystem.displayValidMoveToUser(elements);
         
@@ -74,8 +74,8 @@ TEST_CASE("Testing the external system that chess moves are displayed as intende
         FakeTerminalWrapper terminalWrapper;
         StringBasedOutputSystem outputSystem(terminalWrapper);
         std::list<MoveElement> elements;
-        elements.push_back(MoveElement(MoveElementAction::REMOVE_PIECE, ChessSquare('d',1), PieceAffiliation::WHITE_PIECE, PieceType::QUEEN));
-        elements.push_back(MoveElement(MoveElementAction::PLACE_PIECE, ChessSquare('d',3), PieceAffiliation::WHITE_PIECE, PieceType::QUEEN));
+        elements.push_back(MoveElement(MoveElementAction::REMOVE_PIECE, ChessSquare(File::D,Rank::R1), PieceAffiliation::WHITE_PIECE, PieceType::QUEEN));
+        elements.push_back(MoveElement(MoveElementAction::PLACE_PIECE, ChessSquare(File::D,Rank::R3), PieceAffiliation::WHITE_PIECE, PieceType::QUEEN));
         
         outputSystem.displayValidMoveToUser(elements);
         
@@ -87,8 +87,8 @@ TEST_CASE("Testing the external system that chess moves are displayed as intende
         FakeTerminalWrapper terminalWrapper;
         StringBasedOutputSystem outputSystem(terminalWrapper);
         std::list<MoveElement> elements;
-        elements.push_back(MoveElement(MoveElementAction::REMOVE_PIECE, ChessSquare('e',1), PieceAffiliation::WHITE_PIECE, PieceType::KING));
-        elements.push_back(MoveElement(MoveElementAction::PLACE_PIECE, ChessSquare('e',2), PieceAffiliation::WHITE_PIECE, PieceType::KING));
+        elements.push_back(MoveElement(MoveElementAction::REMOVE_PIECE, ChessSquare(File::E,Rank::R1), PieceAffiliation::WHITE_PIECE, PieceType::KING));
+        elements.push_back(MoveElement(MoveElementAction::PLACE_PIECE, ChessSquare(File::E,Rank::R2), PieceAffiliation::WHITE_PIECE, PieceType::KING));
         
         outputSystem.displayValidMoveToUser(elements);
         
