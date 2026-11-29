@@ -56,8 +56,8 @@ InternalChessMove ChessMoveValidator::validateMove(const ChessMoveRequest& curre
     if (enPassantIsCurrentlyPossible() && enPassantIsBeingAttempted(currentMove))
     {
         InternalChessMove internalMove = assembleValidMove(currentMove);
-        ChessSquare bypassedSquare(currentMove.endingSquare().dep_File(),
-                                   currentMove.startingSquare().dep_Rank());
+        ChessSquare bypassedSquare(currentMove.endingSquare().file(),
+                                   currentMove.startingSquare().rank());
         internalMove.addValidMoveElement(MoveElement(MoveElementAction::REMOVE_PIECE,
                                              bypassedSquare,
                                              oppositePieceAffiliation(board_.playerToMakeNextMove()),
@@ -76,13 +76,13 @@ InternalChessMove ChessMoveValidator::validateMove(const ChessMoveRequest& curre
         ExtendedSet<ChessSquare> potentialEmptyBoardMoves = currentPiece->potentialEmptyBoardMovesFrom(currentMove.startingSquare());
         if ((currentPiece->pieceType() == PieceType::KING) && (!board_.hasAnyMoveTouchedSquare(currentMove.startingSquare())))
         {
-            char rookStartingFile = currentMove.endingSquare().dep_File() == 'g' ? 'h' : 'a';
-            if (!board_.hasAnyMoveTouchedSquare(ChessSquare(rookStartingFile, currentMove.startingSquare().dep_Rank()))
+            File rookStartingFile = currentMove.endingSquare().file() == File::G ? File::H : File::A;
+            if (!board_.hasAnyMoveTouchedSquare(ChessSquare(rookStartingFile, currentMove.startingSquare().rank()))
                 && castlingPathIsNotThreatenedByColor(currentMove.startingSquare(), currentMove.endingSquare(), oppositePieceAffiliation(board_.playerToMakeNextMove())))
             {
                 // Castling may be possible...
-                potentialEmptyBoardMoves.insert(ChessSquare('g', currentMove.startingSquare().dep_Rank()));
-                potentialEmptyBoardMoves.insert(ChessSquare('c', currentMove.startingSquare().dep_Rank()));
+                potentialEmptyBoardMoves.insert(ChessSquare(File::G, currentMove.startingSquare().rank()));
+                potentialEmptyBoardMoves.insert(ChessSquare(File::C, currentMove.startingSquare().rank()));
             }
         }
         
@@ -111,15 +111,15 @@ InternalChessMove ChessMoveValidator::validateMove(const ChessMoveRequest& curre
     
     if ((currentPiece->pieceType() == PieceType::KING) && (abs(currentMove.startingSquare().dep_File() - currentMove.endingSquare().dep_File()) == 2))
     {
-        char rookStartingFile = currentMove.endingSquare().dep_File() == 'g' ? 'h' : 'a';
-        char rookEndingFile = rookStartingFile == 'h' ? 'f' : 'd';
+        File rookStartingFile = currentMove.endingSquare().file() == File::G ? File::H : File::A;
+        File rookEndingFile = rookStartingFile == File::H ? File::F : File::D;
         // castling is requested, add the rook shift into the move.
         potentiallyValidMove.addValidMoveElement(MoveElement(MoveElementAction::REMOVE_PIECE,
-                                             ChessSquare(rookStartingFile, currentMove.startingSquare().dep_Rank()),
+                                             ChessSquare(rookStartingFile, currentMove.startingSquare().rank()),
                                              board_.playerToMakeNextMove(),
                                              Chess::PieceType::ROOK));
         potentiallyValidMove.addValidMoveElement(MoveElement(MoveElementAction::PLACE_PIECE,
-                                             ChessSquare(rookEndingFile, currentMove.startingSquare().dep_Rank()),
+                                             ChessSquare(rookEndingFile, currentMove.startingSquare().rank()),
                                              board_.playerToMakeNextMove(),
                                              Chess::PieceType::ROOK));
     }
@@ -143,8 +143,8 @@ bool ChessMoveValidator::isSquareThreatenedByColor(const ChessSquare& square, Pi
     return false;
 }
 
-expected<ChessSquare, SquareLookupError> ChessMoveValidator::findSquareOfPieceThatCouldCapture(const ChessSquare& squareInThreat, Chess::PieceAffiliation attackingColor,
-                                                                  const ChessBoard& currentBoard)
+expected<ChessSquare, SquareLookupError> ChessMoveValidator::findSquareOfPieceThatCouldCapture(
+    const ChessSquare& squareInThreat, Chess::PieceAffiliation attackingColor, const ChessBoard& currentBoard)
 {
     list<ChessSquare> attackingPieces = currentBoard.allSquaresOccupiedByColor(attackingColor);
     for (auto attackingPieceLocationIterator = attackingPieces.begin(); attackingPieceLocationIterator != attackingPieces.end();
@@ -237,7 +237,7 @@ bool ChessMoveValidator::enPassantIsBeingAttempted(const ChessMoveRequest& move)
 {
     unsigned int validEnPassantRank =
     ((int)gameHistory_.mostRecentMoveStartingSquare().dep_Rank() + (int)gameHistory_.mostRecentMoveEndingSquare().dep_Rank()) / 2;
-    ChessSquare onlyValidEndingSquareForEnPassantMove(gameHistory_.mostRecentMoveStartingSquare().dep_File(), validEnPassantRank);
+    ChessSquare onlyValidEndingSquareForEnPassantMove(gameHistory_.mostRecentMoveStartingSquare().file(), validEnPassantRank);
     
     if (move.endingSquare() == onlyValidEndingSquareForEnPassantMove)
     {
@@ -304,8 +304,8 @@ bool ChessMoveValidator::castlingPathIsNotThreatenedByColor(const ChessSquare& s
     {
         return false;
     }
-    char skippedFile = endingSquare.dep_File() == 'g' ? 'f' : 'd';
-    if (isSquareThreatenedByColor(ChessSquare(skippedFile, startingSquare.dep_Rank()), threateningColor))
+    File skippedFile = endingSquare.file() == File::G ? File::F : File::D;
+    if (isSquareThreatenedByColor(ChessSquare(skippedFile, startingSquare.rank()), threateningColor))
     {
         return false;
     }
