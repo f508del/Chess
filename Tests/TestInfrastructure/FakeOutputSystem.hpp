@@ -13,6 +13,7 @@
 #include "I_OutputSystem.hpp"
 #include <list>
 #include <string>
+#include <optional>
 
 class FakeOutputSystem: public I_OutputSystem
 {
@@ -35,8 +36,8 @@ public:
     void gameEndedDueToTooManyConsecutiveInvalidMoveAttempts() override;
     
     // helpers
-    ChessSquare lastMoveStartingSquare() const;
-    ChessSquare lastMoveEndingSquare() const;
+    bool lastMoveStartingSquareMatches(const ChessSquare& square) const;
+    bool lastMoveEndingSquareMatches(const ChessSquare& square) const;
     Chess::PieceType lastPieceMoved() const;
     Chess::PieceType lastPiecePlaced() const;
     Chess::MoveValidity lastRejectedMoveReason() const;
@@ -52,8 +53,8 @@ private:
     Chess::PieceType lastPieceMoved_;
     Chess::PieceType lastPiecePlaced_;
     Chess::MoveValidity lastRejectedMoveReason_;
-    ChessSquare lastMoveStartingSquare_;
-    ChessSquare lastMoveEndingSquare_;
+    std::optional<ChessSquare> lastMoveStartingSquare_;
+    std::optional<ChessSquare> lastMoveEndingSquare_;
     Chess::PieceType lastNotifiedPromotion_;
     bool userInteractionEndRequested_;
     bool resetUxForNewGameHasBeenCalled_;

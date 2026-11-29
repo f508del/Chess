@@ -18,8 +18,8 @@ FakeOutputSystem::FakeOutputSystem()
 : lastPieceMoved_(PieceType::NONE)
 , lastPiecePlaced_(PieceType::NONE)
 , lastRejectedMoveReason_(Chess::MoveValidity::VALID_MOVE)
-, lastMoveStartingSquare_()
-, lastMoveEndingSquare_()
+, lastMoveStartingSquare_(std::nullopt)
+, lastMoveEndingSquare_(std::nullopt)
 , userInteractionEndRequested_(false)
 , resetUxForNewGameHasBeenCalled_(false)
 , checkHasBeenDeclared_(false)
@@ -56,8 +56,8 @@ void FakeOutputSystem::displayValidMoveToUser(const std::list<Chess::MoveElement
     if (moveElements.empty())
     {
         lastPieceMoved_ = PieceType::NONE;
-        lastMoveStartingSquare_ = ChessSquare();
-        lastMoveEndingSquare_ = ChessSquare();
+        lastMoveStartingSquare_ = std::nullopt;
+        lastMoveEndingSquare_ = std::nullopt;
     }
     else
     {
@@ -77,14 +77,22 @@ void FakeOutputSystem::displayValidMoveToUser(const std::list<Chess::MoveElement
     lastRejectedMoveReason_ = MoveValidity::VALID_MOVE;
 }
 
-ChessSquare FakeOutputSystem::lastMoveStartingSquare() const
+bool FakeOutputSystem::lastMoveStartingSquareMatches(const ChessSquare& square) const
 {
-    return lastMoveStartingSquare_;
+    if (lastMoveStartingSquare_)
+    {
+        return (square == *lastMoveStartingSquare_);
+    }
+    return false;
 }
 
-ChessSquare FakeOutputSystem::lastMoveEndingSquare() const
+bool FakeOutputSystem::lastMoveEndingSquareMatches(const ChessSquare& square) const
 {
-    return lastMoveEndingSquare_;
+    if (lastMoveEndingSquare_)
+    {
+        return (square == *lastMoveEndingSquare_);
+    }
+    return false;
 }
 
 PieceType FakeOutputSystem::lastPieceMoved() const

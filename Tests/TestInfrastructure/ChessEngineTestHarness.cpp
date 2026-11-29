@@ -57,7 +57,8 @@ void ChessEngineTestHarness::setSimpleInputSequence(const std::list<std::string>
 
 bool ChessEngineTestHarness::lastMoveDisplayedMatches(const ChessSquare& startingSquare, const ChessSquare& endingSquare)
 {
-    return (fakeOutput().lastMoveStartingSquare() == startingSquare && fakeOutput().lastMoveEndingSquare() == endingSquare);
+    return (fakeOutput().lastMoveStartingSquareMatches(startingSquare) &&
+            fakeOutput().lastMoveEndingSquareMatches(endingSquare));
 }
 
 PieceType ChessEngineTestHarness::lastKindOfPieceMoved()
