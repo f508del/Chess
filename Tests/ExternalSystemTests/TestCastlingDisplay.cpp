@@ -20,10 +20,10 @@ TEST_CASE("Testing the external system that castling moves are displayed as inte
         StringBasedOutputSystem outputSystem(terminalWrapper);
         
         std::list<MoveElement> elements;
-        elements.push_back(MoveElement(MoveElementAction::REMOVE_PIECE, ChessSquare('e',1), PieceAffiliation::WHITE_PIECE, PieceType::KING));
-        elements.push_back(MoveElement(MoveElementAction::PLACE_PIECE, ChessSquare('g',1), PieceAffiliation::WHITE_PIECE, PieceType::KING));
-        elements.push_back(MoveElement(MoveElementAction::REMOVE_PIECE, ChessSquare('h',1), PieceAffiliation::WHITE_PIECE, PieceType::ROOK));
-        elements.push_back(MoveElement(MoveElementAction::PLACE_PIECE, ChessSquare('f',1), PieceAffiliation::WHITE_PIECE, PieceType::ROOK));
+        elements.push_back(MoveElement(MoveElementAction::REMOVE_PIECE, ChessSquare(File::E,Rank::R1), PieceAffiliation::WHITE_PIECE, PieceType::KING));
+        elements.push_back(MoveElement(MoveElementAction::PLACE_PIECE, ChessSquare(File::G,Rank::R1), PieceAffiliation::WHITE_PIECE, PieceType::KING));
+        elements.push_back(MoveElement(MoveElementAction::REMOVE_PIECE, ChessSquare(File::H,Rank::R1), PieceAffiliation::WHITE_PIECE, PieceType::ROOK));
+        elements.push_back(MoveElement(MoveElementAction::PLACE_PIECE, ChessSquare(File::F,Rank::R1), PieceAffiliation::WHITE_PIECE, PieceType::ROOK));
         
         outputSystem.displayValidMoveToUser(elements);
         
