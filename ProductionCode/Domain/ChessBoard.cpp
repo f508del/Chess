@@ -124,7 +124,7 @@ PieceAffiliation ChessBoard::playerToMakeNextMove() const
     return playerToMakeNextMove_;
 }
 
-ChessSquare ChessBoard::currentKingSquare(Chess::PieceAffiliation affiliation) const
+expected<ChessSquare, Chess::SquareLookupError> ChessBoard::currentKingSquare(Chess::PieceAffiliation affiliation) const
 {
     King* kingOfInterest = (affiliation == Chess::PieceAffiliation::WHITE_PIECE ? &whiteKingCapabilities_ : &blackKingCapabilities_);
     
@@ -135,7 +135,7 @@ ChessSquare ChessBoard::currentKingSquare(Chess::PieceAffiliation affiliation) c
             return boardIterator->first;
         }
     }
-    return ChessSquare();
+    return unexpected(SquareLookupError::SQUARE_NOT_FOUND);
 }
 
 list<ChessSquare> ChessBoard::allSquaresOccupiedByColor(Chess::PieceAffiliation affiliation) const

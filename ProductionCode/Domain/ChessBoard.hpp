@@ -10,9 +10,11 @@
 
 #include "ChessPieceAffiliation.hpp"
 #include "ChessPieceType.hpp"
+#include "ChessSquare.hpp"
 #include "I_ReadOnlyChessBoard.hpp"
 #include <map>
 #include <list>
+#include <expected>
 
 class Bishop;
 class ChessSquare;
@@ -46,7 +48,7 @@ public:
     bool squaresBetweenEndPointsAreEmpty(const ChessSquare& startSquare, const ChessSquare& endSquare) const;
     Chess::PieceAffiliation playerToMakeNextMove() const;
     
-    ChessSquare currentKingSquare(Chess::PieceAffiliation affiliation) const;
+    std::expected<ChessSquare, Chess::SquareLookupError> currentKingSquare(Chess::PieceAffiliation affiliation) const;
     std::list<ChessSquare> allSquaresOccupiedByColor(Chess::PieceAffiliation affiliation) const;
     bool hasAnyMoveTouchedSquare(const ChessSquare& square) const;
     bool hasAnyPawnReachedFinalRank() const;

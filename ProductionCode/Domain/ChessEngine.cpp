@@ -148,7 +148,7 @@ void ChessEngine::applyPromotion(Chess::PieceType type)
 void ChessEngine::detectEndGameConditions()
 {
     // Grab location of the king that DIDN'T move last, noting that the board has already been told to toggle player initiative
-    ChessSquare kingSquareThatMayBeInCheck = board_->currentKingSquare(board_->playerToMakeNextMove());
+    ChessSquare kingSquareThatMayBeInCheck = *(board_->currentKingSquare(board_->playerToMakeNextMove()));
     PieceAffiliation playerThatMadeLastMove = oppositePieceAffiliation(board_->playerToMakeNextMove());
     
     if (moveValidator_->isSquareThreatenedByColor(kingSquareThatMayBeInCheck, playerThatMadeLastMove))
