@@ -258,7 +258,12 @@ bool ChessMoveValidator::movingPlayersKingWouldBeInCheckAfterApplyingProposedMov
     ChessBoard virtualBoard(board_);
     virtualBoard.applyMove(move);
     
-    bool checkStillExists = findSquareOfPieceThatCouldCapture(*(virtualBoard.currentKingSquare(virtualBoard.playerToMakeNextMove())),
+    expected<ChessSquare, Chess::SquareLookupError> potentialKingSquare = virtualBoard.currentKingSquare(virtualBoard.playerToMakeNextMove());
+    if (!potentialKingSquare.has_value())
+    {
+        return false;
+    }
+    bool checkStillExists = findSquareOfPieceThatCouldCapture(*(potentialKingSquare),
                                                               oppositePieceAffiliation(virtualBoard.playerToMakeNextMove()),
                                                               virtualBoard).has_value();
     
