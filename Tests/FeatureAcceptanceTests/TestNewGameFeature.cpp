@@ -35,7 +35,7 @@ TEST_CASE("Testing the 'new game' feature")
         testHarness.chessEngine().runChessEngine();
         
         CHECK(testHarness.lastKindOfPieceMoved() == PieceType::PAWN);
-        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare('b',2), ChessSquare('b',4)));
+        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare(File::B,Rank::R2), ChessSquare(File::B,Rank::R4)));
     }
     
     SECTION("Will move white pawns back to starting position if invoked mid game")
@@ -46,7 +46,7 @@ TEST_CASE("Testing the 'new game' feature")
         testHarness.chessEngine().runChessEngine();
         
         CHECK(testHarness.lastKindOfPieceMoved() == PieceType::PAWN);
-        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare('a',2), ChessSquare('a',4)));
+        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare(File::A,Rank::R2), ChessSquare(File::A,Rank::R4)));
     }
     
     SECTION("Will move white knights back to starting position if invoked mid game")
@@ -57,7 +57,7 @@ TEST_CASE("Testing the 'new game' feature")
         testHarness.chessEngine().runChessEngine();
         
         CHECK(testHarness.lastKindOfPieceMoved() == PieceType::KNIGHT);
-        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare('b',1), ChessSquare('a',3)));
+        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare(File::B,Rank::R1), ChessSquare(File::A,Rank::R3)));
     }
     
     SECTION("Will move black pawns back to starting position if invoked mid game")
@@ -68,7 +68,7 @@ TEST_CASE("Testing the 'new game' feature")
         testHarness.chessEngine().runChessEngine();
         
         CHECK(testHarness.lastKindOfPieceMoved() == PieceType::PAWN);
-        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare('a',7), ChessSquare('a',6)));
+        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare(File::A,Rank::R7), ChessSquare(File::A,Rank::R6)));
     }
     
     SECTION("Will move black knights back to starting position if invoked mid game")
@@ -79,7 +79,7 @@ TEST_CASE("Testing the 'new game' feature")
         testHarness.chessEngine().runChessEngine();
         
         CHECK(testHarness.lastKindOfPieceMoved() == PieceType::KNIGHT);
-        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare('b',8), ChessSquare('a',6)));
+        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare(File::B,Rank::R8), ChessSquare(File::A,Rank::R6)));
     }
     
     SECTION("Will move white rooks back to starting position if invoked mid game")
@@ -89,7 +89,7 @@ TEST_CASE("Testing the 'new game' feature")
         
         testHarness.chessEngine().runChessEngine();
         CHECK(testHarness.lastKindOfPieceMoved() == PieceType::ROOK);
-        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare('a',1), ChessSquare('a',3)));
+        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare(File::A,Rank::R1), ChessSquare(File::A,Rank::R3)));
     }
     
     SECTION("Will move black rooks back to starting position if invoked mid game")
@@ -99,7 +99,7 @@ TEST_CASE("Testing the 'new game' feature")
         
         testHarness.chessEngine().runChessEngine();
         CHECK(testHarness.lastKindOfPieceMoved() == PieceType::ROOK);
-        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare('h',8), ChessSquare('h',6)));
+        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare(File::H,Rank::R8), ChessSquare(File::H,Rank::R6)));
     }
     
     SECTION("Will move white queens back to starting position if invoked mid game")
@@ -109,7 +109,7 @@ TEST_CASE("Testing the 'new game' feature")
         
         testHarness.chessEngine().runChessEngine();
         CHECK(testHarness.lastKindOfPieceMoved() == PieceType::QUEEN);
-        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare('d',1), ChessSquare('d',3)));
+        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare(File::D,Rank::R1), ChessSquare(File::D,Rank::R3)));
     }
     
     SECTION("Will move black queens back to starting position if invoked mid game")
@@ -119,7 +119,7 @@ TEST_CASE("Testing the 'new game' feature")
         
         testHarness.chessEngine().runChessEngine();
         CHECK(testHarness.lastKindOfPieceMoved() == PieceType::QUEEN);
-        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare('d',8), ChessSquare('d',6)));
+        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare(File::D,Rank::R8), ChessSquare(File::D,Rank::R6)));
     }
     
     SECTION("Will move white Kings back to starting position if invoked mid game")
@@ -129,7 +129,7 @@ TEST_CASE("Testing the 'new game' feature")
         
         testHarness.chessEngine().runChessEngine();
         CHECK(testHarness.lastKindOfPieceMoved() == PieceType::KING);
-        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare('e',1), ChessSquare('e',2)));
+        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare(File::E,Rank::R1), ChessSquare(File::E,Rank::R2)));
     }
     
     SECTION("Will move black Kings back to starting position if invoked mid game")
@@ -139,7 +139,7 @@ TEST_CASE("Testing the 'new game' feature")
         
         testHarness.chessEngine().runChessEngine();
         CHECK(testHarness.lastKindOfPieceMoved() == PieceType::KING);
-        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare('e',8), ChessSquare('e',7)));
+        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare(File::E,Rank::R8), ChessSquare(File::E,Rank::R7)));
     }
 }
 
