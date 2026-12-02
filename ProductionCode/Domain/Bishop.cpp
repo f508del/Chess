@@ -6,6 +6,7 @@
 //
 
 #include "Bishop.hpp"
+#include "ChessPathCalculators.hpp"
 
 using namespace Chess;
 using namespace std;
@@ -65,60 +66,5 @@ bool Bishop::pieceCanJumpOtherPieces() const
 
 void Bishop::populateEmptyBoardMovesFromStartLocation(File startingFile, Rank startingRank)
 {
-    vector<Rank> ranksAboveStartingRank = allRanksIncreasingGreaterThan(startingRank);
-    vector<Rank> ranksBelowStartingRank = allRanksDecreasingLessThan(startingRank);
-    vector<File> filesAboveStartingFile = allFilesIncreasingGreaterThan(startingFile);
-    vector<File> filesBelowStartingFile = allFilesDecreasingLessThan(startingFile);
-    
-    ExtendedSet<ChessSquare> possibleMoves;
-    
-    // increasing rank and file path:
-    auto destinationRankIterator = ranksAboveStartingRank.begin();
-    for (auto destinationFileIterator = filesAboveStartingFile.begin(); destinationFileIterator != filesAboveStartingFile.end(); ++destinationFileIterator)
-    {
-        if (destinationRankIterator == ranksAboveStartingRank.end())
-        {
-            break;
-        }
-        possibleMoves.insert(ChessSquare(*destinationFileIterator, *destinationRankIterator));
-        destinationRankIterator++;
-    }
-    
-    // increasing rank, and decreasing file path:
-    destinationRankIterator = ranksAboveStartingRank.begin();
-    for (auto destinationFileIterator = filesBelowStartingFile.begin(); destinationFileIterator != filesBelowStartingFile.end(); ++destinationFileIterator)
-    {
-        if (destinationRankIterator == ranksAboveStartingRank.end())
-        {
-            break;
-        }
-        possibleMoves.insert(ChessSquare(*destinationFileIterator, *destinationRankIterator));
-        destinationRankIterator++;
-    }
-    
-    // decreasing rank, and decreasing file path:
-    destinationRankIterator = ranksBelowStartingRank.begin();
-    for (auto destinationFileIterator = filesBelowStartingFile.begin(); destinationFileIterator != filesBelowStartingFile.end(); ++destinationFileIterator)
-    {
-        if (destinationRankIterator == ranksBelowStartingRank.end())
-        {
-            break;
-        }
-        possibleMoves.insert(ChessSquare(*destinationFileIterator, *destinationRankIterator));
-        destinationRankIterator++;
-    }
-    
-    // decreasing rank and increasing file path:
-    destinationRankIterator = ranksBelowStartingRank.begin();
-    for (auto destinationFileIterator = filesAboveStartingFile.begin(); destinationFileIterator != filesAboveStartingFile.end(); ++destinationFileIterator)
-    {
-        if (destinationRankIterator == ranksBelowStartingRank.end())
-        {
-            break;
-        }
-        possibleMoves.insert(ChessSquare(*destinationFileIterator, *destinationRankIterator));
-        destinationRankIterator++;
-    }
-    
-    emptyBoardMoves_[ChessSquare(startingFile, startingRank)] = possibleMoves;
+    emptyBoardMoves_[ChessSquare(startingFile, startingRank)] = populateEmptyBoardDiagonalsFromStartLocation(startingFile, startingRank);
 }

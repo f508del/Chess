@@ -7,6 +7,8 @@
 
 #include "Rook.hpp"
 
+#include "ChessPathCalculators.hpp"
+
 using namespace Chess;
 
 Rook::Rook(PieceAffiliation affiliation)
@@ -64,20 +66,6 @@ ExtendedSet<ChessSquare> Rook::potentialEmptyOrCaptureMovesFrom(const ChessSquar
 
 void Rook::populateEmptyBoardMovesFromStartLocation(Chess::File startingFile, Chess::Rank startingRank)
 {
-    // Handle the file squares
-    ExtendedSet<ChessSquare> moves;
-    std::vector<Rank> destinationRanks = allRanksExcept(startingRank);
-    for (auto endingRankIterator = destinationRanks.begin(); endingRankIterator !=destinationRanks.end(); ++endingRankIterator)
-    {
-        moves.insert(ChessSquare(startingFile, *endingRankIterator));
-    }
-    // add rank squares
-    std::vector<File> destinationFiles = allFilesExcept(startingFile);
-    for (auto endingFileIterator = destinationFiles.begin(); endingFileIterator != destinationFiles.end(); ++endingFileIterator)
-    {
-        moves.insert(ChessSquare(*endingFileIterator, startingRank));
-    }
-    emptyBoardMoves_[ChessSquare(startingFile, startingRank)] = moves;
+    emptyBoardMoves_[ChessSquare(startingFile, startingRank)] =
+        populateEmptyBoardCardinalsFromStartLocation(startingFile, startingRank);
 }
-
-
