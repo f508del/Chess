@@ -17,70 +17,70 @@ TEST_CASE("Testing the ChessBoard object")
     {
         ChessBoard board;
         board.resetBoard();
-        CHECK(board.squaresBetweenEndPointsAreEmpty(ChessSquare('c',2), ChessSquare('c',4)) == true);
+        CHECK(board.squaresBetweenEndPointsAreEmpty(ChessSquare(File::C,Rank::R2), ChessSquare(File::C,Rank::R4)) == true);
     }
     
     SECTION("On a fresh board, can query whether a clear path exists, running vertically positive, blocked path")
     {
         ChessBoard board;
         board.resetBoard();
-        CHECK(board.squaresBetweenEndPointsAreEmpty(ChessSquare('a',1), ChessSquare('a',3)) == false);
+        CHECK(board.squaresBetweenEndPointsAreEmpty(ChessSquare(File::A,Rank::R1), ChessSquare(File::A,Rank::R3)) == false);
     }
     
     SECTION("On a fresh board, can query whether a clear path exists, running vertically negative, open path")
     {
         ChessBoard board;
         board.resetBoard();
-        CHECK(board.squaresBetweenEndPointsAreEmpty(ChessSquare('a',7), ChessSquare('a',5)) == true);
+        CHECK(board.squaresBetweenEndPointsAreEmpty(ChessSquare(File::A,Rank::R7), ChessSquare(File::A,Rank::R5)) == true);
     }
     
     SECTION("On a fresh board, can query whether a clear path exists, running vertically negative, blocked path")
     {
         ChessBoard board;
         board.resetBoard();
-        CHECK(board.squaresBetweenEndPointsAreEmpty(ChessSquare('a',8), ChessSquare('a',6)) == false);
+        CHECK(board.squaresBetweenEndPointsAreEmpty(ChessSquare(File::A,Rank::R8), ChessSquare(File::A,Rank::R6)) == false);
     }
     
     SECTION("On a fresh board, can query whether a clear path exists, running horizontally positive, open path")
     {
         ChessBoard board;
         board.resetBoard();
-        CHECK(board.squaresBetweenEndPointsAreEmpty(ChessSquare('a',3), ChessSquare('e',3)) == true);
+        CHECK(board.squaresBetweenEndPointsAreEmpty(ChessSquare(File::A,Rank::R3), ChessSquare(File::E,Rank::R3)) == true);
     }
     
     SECTION("On a fresh board, can query whether a clear path exists, running horizontally positive, blocked path")
     {
         ChessBoard board;
         board.resetBoard();
-        CHECK(board.squaresBetweenEndPointsAreEmpty(ChessSquare('a',1), ChessSquare('e',1)) == false);
+        CHECK(board.squaresBetweenEndPointsAreEmpty(ChessSquare(File::A,Rank::R1), ChessSquare(File::E,Rank::R1)) == false);
     }
     
     SECTION("On a fresh board, can query whether a clear path exists, running horizontally negative, open path")
     {
         ChessBoard board;
         board.resetBoard();
-        CHECK(board.squaresBetweenEndPointsAreEmpty(ChessSquare('e',3), ChessSquare('a',3)) == true);
+        CHECK(board.squaresBetweenEndPointsAreEmpty(ChessSquare(File::E,Rank::R3), ChessSquare(File::A,Rank::R3)) == true);
     }
     
     SECTION("On a fresh board, can query whether a clear path exists, running horizontally negative, blocked path")
     {
         ChessBoard board;
         board.resetBoard();
-        CHECK(board.squaresBetweenEndPointsAreEmpty(ChessSquare('e',1), ChessSquare('a',1)) == false);
+        CHECK(board.squaresBetweenEndPointsAreEmpty(ChessSquare(File::E,Rank::R1), ChessSquare(File::A,Rank::R1)) == false);
     }
     
     SECTION("On a fresh board, can query whether a clear path exists, running diagonally, open path")
     {
         ChessBoard board;
         board.resetBoard();
-        CHECK(board.squaresBetweenEndPointsAreEmpty(ChessSquare('c',2), ChessSquare('f',5)) == true);
+        CHECK(board.squaresBetweenEndPointsAreEmpty(ChessSquare(File::C,Rank::R2), ChessSquare(File::F,Rank::R5)) == true);
     }
     
     SECTION("On a fresh board, can query whether a clear path exists, running diagonally, blocked path")
     {
         ChessBoard board;
         board.resetBoard();
-        CHECK(board.squaresBetweenEndPointsAreEmpty(ChessSquare('c',1), ChessSquare('f',4)) == false);
+        CHECK(board.squaresBetweenEndPointsAreEmpty(ChessSquare(File::C,Rank::R1), ChessSquare(File::F,Rank::R4)) == false);
     }
     
     SECTION("When the board is reset, the pieces in the 1st and 2nd ranks are all white")
@@ -88,10 +88,11 @@ TEST_CASE("Testing the ChessBoard object")
         ChessBoard board;
         board.resetBoard();
         
-        for (int i = 0; i <= 7; i++)
+        auto filesToIterate = allFiles();
+        for (auto fileIterator = filesToIterate.begin(); fileIterator != filesToIterate.end(); fileIterator++)
         {
-            CHECK(board.whitePieceExistsAt(ChessSquare(char('a' + i), 1)));
-            CHECK(board.whitePieceExistsAt(ChessSquare(char('a' + i), 2)));
+            CHECK(board.whitePieceExistsAt(ChessSquare(*fileIterator, Rank::R1)));
+            CHECK(board.whitePieceExistsAt(ChessSquare(*fileIterator, Rank::R2)));
         }
     }
     
@@ -100,10 +101,11 @@ TEST_CASE("Testing the ChessBoard object")
         ChessBoard board;
         board.resetBoard();
         
-        for (int i = 0; i <= 7; i++)
+        auto filesToIterate = allFiles();
+        for (auto fileIterator = filesToIterate.begin(); fileIterator != filesToIterate.end(); fileIterator++)
         {
-            CHECK(board.blackPieceExistsAt(ChessSquare(char('a' + i), 7)));
-            CHECK(board.blackPieceExistsAt(ChessSquare(char('a' + i), 8)));
+            CHECK(board.blackPieceExistsAt(ChessSquare(*fileIterator, Rank::R7)));
+            CHECK(board.blackPieceExistsAt(ChessSquare(*fileIterator, Rank::R8)));
         }
     }
     
@@ -131,12 +133,16 @@ TEST_CASE("Testing the ChessBoard object")
         board.resetBoard();
         
         InternalChessMove pawnMove;
-        pawnMove.addValidMoveElement(MoveElement(MoveElementAction::REMOVE_PIECE, ChessSquare('e',2), PieceAffiliation::WHITE_PIECE, PieceType::PAWN));
-        pawnMove.addValidMoveElement(MoveElement(MoveElementAction::PLACE_PIECE, ChessSquare('e',4), PieceAffiliation::WHITE_PIECE, PieceType::PAWN));
+        pawnMove.addValidMoveElement(MoveElement(MoveElementAction::REMOVE_PIECE, ChessSquare(File::E,Rank::R2),
+                                                 PieceAffiliation::WHITE_PIECE, PieceType::PAWN));
+        pawnMove.addValidMoveElement(MoveElement(MoveElementAction::PLACE_PIECE, ChessSquare(File::E,Rank::R4),
+                                                 PieceAffiliation::WHITE_PIECE, PieceType::PAWN));
         
         InternalChessMove kingMove;
-        kingMove.addValidMoveElement(MoveElement(MoveElementAction::REMOVE_PIECE, ChessSquare('e',1), PieceAffiliation::WHITE_PIECE, PieceType::KING));
-        kingMove.addValidMoveElement(MoveElement(MoveElementAction::PLACE_PIECE, ChessSquare('e',2), PieceAffiliation::WHITE_PIECE, PieceType::KING));
+        kingMove.addValidMoveElement(MoveElement(MoveElementAction::REMOVE_PIECE, ChessSquare(File::E,Rank::R1),
+                                                 PieceAffiliation::WHITE_PIECE, PieceType::KING));
+        kingMove.addValidMoveElement(MoveElement(MoveElementAction::PLACE_PIECE, ChessSquare(File::E,Rank::R2),
+                                                 PieceAffiliation::WHITE_PIECE, PieceType::KING));
         
         board.applyMove(pawnMove);
         board.applyMove(kingMove);
@@ -150,18 +156,20 @@ TEST_CASE("Testing the ChessBoard object")
         ChessBoard board;
         board.resetBoard();
         
-        CHECK(!board.hasAnyMoveTouchedSquare(ChessSquare('a', 2)));
+        CHECK(!board.hasAnyMoveTouchedSquare(ChessSquare(File::A, Rank::R2)));
         
         InternalChessMove pawnMove;
-        pawnMove.addValidMoveElement(MoveElement(MoveElementAction::REMOVE_PIECE, ChessSquare('a',2), PieceAffiliation::WHITE_PIECE, PieceType::PAWN));
-        pawnMove.addValidMoveElement(MoveElement(MoveElementAction::PLACE_PIECE, ChessSquare('a',4), PieceAffiliation::WHITE_PIECE, PieceType::PAWN));
+        pawnMove.addValidMoveElement(MoveElement(MoveElementAction::REMOVE_PIECE, ChessSquare(File::A,Rank::R2),
+                                                 PieceAffiliation::WHITE_PIECE, PieceType::PAWN));
+        pawnMove.addValidMoveElement(MoveElement(MoveElementAction::PLACE_PIECE, ChessSquare(File::A,Rank::R4),
+                                                 PieceAffiliation::WHITE_PIECE, PieceType::PAWN));
         
         board.applyMove(pawnMove);
         
-        CHECK(board.hasAnyMoveTouchedSquare(ChessSquare('a', 2)));
+        CHECK(board.hasAnyMoveTouchedSquare(ChessSquare(File::A, Rank::R2)));
         
         board.resetBoard();
-        CHECK(!board.hasAnyMoveTouchedSquare(ChessSquare('a', 2)));
+        CHECK(!board.hasAnyMoveTouchedSquare(ChessSquare(File::A, Rank::R2)));
     }
 }
 
