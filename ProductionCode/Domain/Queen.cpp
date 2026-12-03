@@ -7,12 +7,24 @@
 
 #include "Queen.hpp"
 
+#include "ChessPathCalculators.hpp"
+
 using namespace Chess;
 
 Queen::Queen(PieceAffiliation affiliation)
 : affiliation_(affiliation)
 {
-    
+    std::vector<File> allFilesToMove = allFiles();
+    for (auto startingFileIterator = allFilesToMove.begin(); startingFileIterator != allFilesToMove.end(); ++startingFileIterator)
+    {
+        std::vector<Rank> allRanksToMove = allRanks();
+        for (auto startingRankIterator = allRanksToMove.begin(); startingRankIterator != allRanksToMove.end(); ++startingRankIterator)
+        {
+            ExtendedSet<ChessSquare> moves = populateEmptyBoardDiagonalsFromStartLocation(*startingFileIterator, *startingRankIterator);
+            moves.merge(populateEmptyBoardCardinalsFromStartLocation(*startingFileIterator, *startingRankIterator));
+            emptyBoardMoves_[ChessSquare(*startingFileIterator, *startingRankIterator)] = moves;
+        }
+    }
 }
 
 Queen::~Queen()
@@ -22,66 +34,12 @@ Queen::~Queen()
 
 ExtendedSet<ChessSquare> Queen::potentialEmptyBoardMovesFrom(const ChessSquare &startingSquare) const
 {
-    ExtendedSet<ChessSquare> potentialMoves;
-    
-    for (int i = 1; i < 8; i++)
+    if (emptyBoardMoves_.find(startingSquare) != emptyBoardMoves_.end())
     {
-        // increasing ranks:
-        ChessSquare increasingRankDestination(startingSquare.dep_File(), startingSquare.dep_Rank() + i);
-        if (increasingRankDestination.isSquareOnTheBoard())
-        {
-            potentialMoves.insert(increasingRankDestination);
-        }
-        
-        // decreasing ranks
-        ChessSquare decreasingRankDestination(startingSquare.dep_File(), startingSquare.dep_Rank() - i);
-        if (decreasingRankDestination.isSquareOnTheBoard())
-        {
-            potentialMoves.insert(decreasingRankDestination);
-        }
-        
-        // increasing files
-        ChessSquare increasingFileDestination(char(startingSquare.dep_File() + i), startingSquare.dep_Rank());
-        if (increasingFileDestination.isSquareOnTheBoard())
-        {
-            potentialMoves.insert(increasingFileDestination);
-        }
-        
-        ChessSquare decreasingFileDestination(char(startingSquare.dep_File() - i), startingSquare.dep_Rank());
-        if (decreasingFileDestination.isSquareOnTheBoard())
-        {
-            potentialMoves.insert(decreasingFileDestination);
-        }
-        
-        // top right array of squares
-        ChessSquare topRightDestination(char(startingSquare.dep_File() + i), startingSquare.dep_Rank() + i);
-        if (topRightDestination.isSquareOnTheBoard())
-        {
-            potentialMoves.insert(topRightDestination);
-        }
-        
-        // Bottom right array of squares
-        ChessSquare bottomRightDestination(char(startingSquare.dep_File() + i), startingSquare.dep_Rank() - i);
-        if (bottomRightDestination.isSquareOnTheBoard())
-        {
-            potentialMoves.insert(bottomRightDestination);
-        }
-        
-        // Bottom Left array of squares
-        ChessSquare bottomLeftDestination(char(startingSquare.dep_File() - i), startingSquare.dep_Rank() - i);
-        if (bottomLeftDestination.isSquareOnTheBoard())
-        {
-            potentialMoves.insert(bottomLeftDestination);
-        }
-        
-        // top left array of squares
-        ChessSquare topLeftDestination(char(startingSquare.dep_File() - i), startingSquare.dep_Rank() + i);
-        if (topLeftDestination.isSquareOnTheBoard())
-        {
-            potentialMoves.insert(topLeftDestination);
-        }
+        return emptyBoardMoves_.at(startingSquare);
     }
-    return potentialMoves;
+    
+    return ExtendedSet<ChessSquare>();
 }
 
 ExtendedSet<ChessSquare> Queen::potentialCaptureMovesFrom(const ChessSquare &startingSquare) const
@@ -108,6 +66,3 @@ bool Queen::pieceCanJumpOtherPieces() const
 {
     return false;
 }
-
-
-

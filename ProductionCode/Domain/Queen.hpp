@@ -8,6 +8,7 @@
 #pragma once
 
 #include "I_ChessPiece.hpp"
+#include <map>
 
 class Queen : public I_ChessPiece
 {
@@ -25,4 +26,6 @@ public:
     
 private:
     const Chess::PieceAffiliation affiliation_;
+    
+    std::map<ChessSquare, ExtendedSet<ChessSquare> > emptyBoardMoves_;
 };
