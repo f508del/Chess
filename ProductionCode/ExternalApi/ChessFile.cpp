@@ -82,3 +82,27 @@ vector<File> Chess::allFilesDecreasingLessThan(const File file)
     return resultFiles;
 }
 
+std::vector<File> Chess::allFilesWithinOneStepFrom(const File file)
+{
+    switch (file)
+    {
+        case File::A:
+            return {File::A, File::B};
+        case File::B:
+            return {File::A, File::B, File::C};
+        case File::C:
+            return {File::B, File::C, File::D};
+        case File::D:
+            return {File::C, File::D, File::E};
+        case File::E:
+            return {File::D, File::E, File::F};
+        case File::F:
+            return {File::E, File::F, File::G};
+        case File::G:
+            return {File::F, File::G, File::H};
+        case File::H:
+            return {File::G, File::H};
+    }
+    return vector<File>();
+}
+

@@ -88,3 +88,21 @@ ExtendedSet<ChessSquare> Chess::populateEmptyBoardCardinalsFromStartLocation(Che
     
     return moves;
 }
+
+ExtendedSet<ChessSquare> Chess::populateAllAdjacentSquaresFromStartLocation(Chess::File startingFile, Chess::Rank startingRank)
+{
+    ExtendedSet<ChessSquare> moves;
+    vector<File> adjacentFiles = allFilesWithinOneStepFrom(startingFile);
+    vector<Rank> adjacentRanks = allRanksWithinOneStepFrom(startingRank);
+    for (auto fileIt = adjacentFiles.begin(); fileIt != adjacentFiles.end(); fileIt++)
+    {
+        for (auto rankIt = adjacentRanks.begin(); rankIt != adjacentRanks.end(); rankIt++)
+        {
+            if ((startingFile != *fileIt) || (startingRank != *rankIt))
+            {
+                moves.insert(ChessSquare(*fileIt, *rankIt));
+            }
+        }
+    }
+    return moves;
+}

@@ -81,3 +81,27 @@ vector<Rank> Chess::allRanksDecreasingLessThan(const Rank rank)
     
     return resultRanks;
 }
+
+std::vector<Rank> Chess::allRanksWithinOneStepFrom(const Rank rank)
+{
+    switch (rank)
+    {
+        case Rank::R1:
+            return {Rank::R1, Rank::R2};
+        case Rank::R2:
+            return {Rank::R1, Rank::R2, Rank::R3};
+        case Rank::R3:
+            return {Rank::R2, Rank::R3, Rank::R4};
+        case Rank::R4:
+            return {Rank::R3, Rank::R4, Rank::R5};
+        case Rank::R5:
+            return {Rank::R4, Rank::R5, Rank::R6};
+        case Rank::R6:
+            return {Rank::R5, Rank::R6, Rank::R7};
+        case Rank::R7:
+            return {Rank::R6, Rank::R7, Rank::R8};
+        case Rank::R8:
+            return {Rank::R7, Rank::R8};
+    }
+    return vector<Rank>();
+}

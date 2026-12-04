@@ -17,4 +17,5 @@ namespace Chess
 {
     ExtendedSet<ChessSquare> populateEmptyBoardDiagonalsFromStartLocation(Chess::File startingFile, Chess::Rank startingRank);
     ExtendedSet<ChessSquare> populateEmptyBoardCardinalsFromStartLocation(Chess::File startingFile, Chess::Rank startingRank);
+    ExtendedSet<ChessSquare> populateAllAdjacentSquaresFromStartLocation(Chess::File startingFile, Chess::Rank startingRank);
 }
