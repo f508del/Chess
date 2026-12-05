@@ -35,64 +35,64 @@ TEST_CASE("Testing the King object")
     {
         King piece(randomPieceAffiliation());
         ExtendedSet<ChessSquare> allowedMoves =
-        piece.potentialEmptyBoardMovesFrom(ChessSquare('d', 4));
+        piece.potentialEmptyBoardMovesFrom(ChessSquare(File::D, Rank::R4));
         
-        CHECK(allowedMoves.contains(ChessSquare('d', 5)));
-        CHECK(allowedMoves.contains(ChessSquare('d', 3)));
+        CHECK(allowedMoves.contains(ChessSquare(File::D, Rank::R5)));
+        CHECK(allowedMoves.contains(ChessSquare(File::D, Rank::R3)));
     }
     
     SECTION("Kings can move along files, one step")
     {
         King piece(randomPieceAffiliation());
         ExtendedSet<ChessSquare> allowedMoves =
-        piece.potentialEmptyBoardMovesFrom(ChessSquare('d', 4));
+        piece.potentialEmptyBoardMovesFrom(ChessSquare(File::D, Rank::R4));
         
-        CHECK(allowedMoves.contains(ChessSquare('c', 4)));
-        CHECK(allowedMoves.contains(ChessSquare('e', 4)));
+        CHECK(allowedMoves.contains(ChessSquare(File::C, Rank::R4)));
+        CHECK(allowedMoves.contains(ChessSquare(File::E, Rank::R4)));
     }
     
     SECTION("Kings can move diagonally, one step")
     {
         King piece(randomPieceAffiliation());
         ExtendedSet<ChessSquare> allowedMoves =
-        piece.potentialEmptyBoardMovesFrom(ChessSquare('d', 4));
+        piece.potentialEmptyBoardMovesFrom(ChessSquare(File::D, Rank::R4));
         
-        CHECK(allowedMoves.contains(ChessSquare('e', 5)));
-        CHECK(allowedMoves.contains(ChessSquare('e', 3)));
-        CHECK(allowedMoves.contains(ChessSquare('c', 5)));
-        CHECK(allowedMoves.contains(ChessSquare('c', 3)));
+        CHECK(allowedMoves.contains(ChessSquare(File::E, Rank::R5)));
+        CHECK(allowedMoves.contains(ChessSquare(File::E, Rank::R3)));
+        CHECK(allowedMoves.contains(ChessSquare(File::C, Rank::R5)));
+        CHECK(allowedMoves.contains(ChessSquare(File::C, Rank::R3)));
     }
     
     SECTION("Kings cant move along ranks, more than one step at a time")
     {
         King piece(randomPieceAffiliation());
         ExtendedSet<ChessSquare> allowedMoves =
-        piece.potentialEmptyBoardMovesFrom(ChessSquare('d', 4));
+        piece.potentialEmptyBoardMovesFrom(ChessSquare(File::D, Rank::R4));
         
-        CHECK(!allowedMoves.contains(ChessSquare('d', 6)));
-        CHECK(!allowedMoves.contains(ChessSquare('d', 2)));
+        CHECK(!allowedMoves.contains(ChessSquare(File::D, Rank::R6)));
+        CHECK(!allowedMoves.contains(ChessSquare(File::D, Rank::R2)));
     }
     
     SECTION("Kings cant move along files, more than one step at a time")
     {
         King piece(randomPieceAffiliation());
         ExtendedSet<ChessSquare> allowedMoves =
-        piece.potentialEmptyBoardMovesFrom(ChessSquare('d', 4));
+        piece.potentialEmptyBoardMovesFrom(ChessSquare(File::D, Rank::R4));
         
-        CHECK(!allowedMoves.contains(ChessSquare('f', 4)));
-        CHECK(!allowedMoves.contains(ChessSquare('b', 4)));
+        CHECK(!allowedMoves.contains(ChessSquare(File::F, Rank::R4)));
+        CHECK(!allowedMoves.contains(ChessSquare(File::B, Rank::R4)));
     }
     
     SECTION("Kings cant move along diagonals, more than one step at a time")
     {
         King piece(randomPieceAffiliation());
         ExtendedSet<ChessSquare> allowedMoves =
-        piece.potentialEmptyBoardMovesFrom(ChessSquare('d', 4));
+        piece.potentialEmptyBoardMovesFrom(ChessSquare(File::D, Rank::R4));
         
-        CHECK(!allowedMoves.contains(ChessSquare('f', 6)));
-        CHECK(!allowedMoves.contains(ChessSquare('b', 2)));
-        CHECK(!allowedMoves.contains(ChessSquare('f', 2)));
-        CHECK(!allowedMoves.contains(ChessSquare('b', 6)));
+        CHECK(!allowedMoves.contains(ChessSquare(File::F, Rank::R6)));
+        CHECK(!allowedMoves.contains(ChessSquare(File::B, Rank::R2)));
+        CHECK(!allowedMoves.contains(ChessSquare(File::F, Rank::R2)));
+        CHECK(!allowedMoves.contains(ChessSquare(File::B, Rank::R6)));
     }
     
     SECTION("Kings inherit I_ChessPiece")
