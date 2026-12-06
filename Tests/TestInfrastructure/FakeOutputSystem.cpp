@@ -63,7 +63,15 @@ void FakeOutputSystem::displayValidMoveToUser(const std::list<Chess::MoveElement
     {
         lastPieceMoved_ = moveElements.front().type_;
         lastMoveStartingSquare_ = moveElements.front().square_;
-        lastMoveEndingSquare_ = destinationSquareOfInstigatingPiece(moveElements);
+        expected<ChessSquare, Chess::SquareLookupError> potentialEndingSquare = destinationSquareOfInstigatingPiece(moveElements);
+        if (potentialEndingSquare.has_value())
+        {
+            lastMoveEndingSquare_ = *potentialEndingSquare;
+        }
+        else
+        {
+            lastMoveEndingSquare_ = std::nullopt;
+        }
     }
     
     for (auto iterator = moveElements.begin(); iterator != moveElements.end(); iterator++)

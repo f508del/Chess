@@ -36,7 +36,12 @@ string ChessMoveDescriber::describeValidMove(const list<Chess::MoveElement>& mov
     output.append(" ");
     
     ChessSquare startingSquare = moveElements.front().square_;
-    ChessSquare endingSquare = destinationSquareOfInstigatingPiece(moveElements);
+    expected<ChessSquare, Chess::SquareLookupError> potentialEndingSquare = destinationSquareOfInstigatingPiece(moveElements);
+    if (!potentialEndingSquare.has_value())
+    {
+        return string("no move destination!");
+    }
+    ChessSquare endingSquare = *potentialEndingSquare;
     
     output.append(toString(startingSquare));
     output.append(toString(endingSquare));

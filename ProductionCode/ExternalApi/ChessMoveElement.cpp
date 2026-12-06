@@ -8,6 +8,7 @@
 #include "ChessMoveElement.hpp"
 
 using namespace Chess;
+using namespace std;
 
 MoveElement::MoveElement(const MoveElementAction& action, const ChessSquare& square, const PieceAffiliation& affiliation, const PieceType& type)
 : action_(action)
@@ -18,10 +19,8 @@ MoveElement::MoveElement(const MoveElementAction& action, const ChessSquare& squ
     
 }
 
-ChessSquare Chess::destinationSquareOfInstigatingPiece(const std::list<Chess::MoveElement>& moveElements)
+expected<ChessSquare, Chess::SquareLookupError> Chess::destinationSquareOfInstigatingPiece(const std::list<Chess::MoveElement>& moveElements)
 {
-    ChessSquare destinationSquare;
-    
     Chess::PieceType instigatingType = moveElements.front().type_;
     Chess::PieceAffiliation instigatingAffiliation = moveElements.front().affiliation_;
     
@@ -39,5 +38,5 @@ ChessSquare Chess::destinationSquareOfInstigatingPiece(const std::list<Chess::Mo
         }
     }
     
-    return destinationSquare;
+    return unexpected(SquareLookupError::SQUARE_NOT_FOUND);
 }

@@ -7,6 +7,7 @@
 
 #pragma once
 
+#include <expected>
 #include <list>
 #include "ChessMoveElementAction.hpp"
 #include "ChessPieceAffiliation.hpp"
@@ -27,5 +28,5 @@ public:
     PieceType type_;
 };
 
-ChessSquare destinationSquareOfInstigatingPiece(const std::list<Chess::MoveElement>& moveElements);
+std::expected<ChessSquare, Chess::SquareLookupError> destinationSquareOfInstigatingPiece(const std::list<Chess::MoveElement>& moveElements);
 }
