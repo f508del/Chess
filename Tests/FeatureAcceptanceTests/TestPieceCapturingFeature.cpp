@@ -23,7 +23,7 @@ TEST_CASE("Testing the logic around capturing pieces")
         
         CHECK(testHarness.lastMoveRejectionReason() == MoveValidity::VALID_MOVE);
         CHECK(testHarness.lastKindOfPieceMoved() == PieceType::BISHOP);
-        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare('g',5), ChessSquare('e',7)));
+        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare(File::G,Rank::R5), ChessSquare(File::E,Rank::R7)));
     }
     
     SECTION("Will not allow captured pieces to move. Once captured they are not available to owner")
@@ -55,7 +55,7 @@ TEST_CASE("Testing the logic around capturing pieces")
         
         CHECK(testHarness.lastMoveRejectionReason() == MoveValidity::VALID_MOVE);
         CHECK(testHarness.lastKindOfPieceMoved() == PieceType::PAWN);
-        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare('d',4), ChessSquare('c',5)));
+        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare(File::D,Rank::R4), ChessSquare(File::C,Rank::R5)));
     }
     
     SECTION("Pawns cannot capture vertically")
