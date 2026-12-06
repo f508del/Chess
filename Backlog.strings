@@ -11,6 +11,7 @@ This is meant as a simple backlog of what refactorings and features are upcoming
  2.3 Refactor ChessEngine to allow user to decide human vs Ai player for each color before a game.
  3. Add simple "display" by outputting the current position in Forsyth-Edwards notation.
  4. Add game logging in algebraic notation.
+ 5. BUGFIX: update pieceThreateningKingCanBeBlockedWithoutLeavingKingInThreat so that it can handle the case of needing to check multiple blockers, in case some of them are pinned. 
  
  AI improvements:
  Consider strong types for file and rank
