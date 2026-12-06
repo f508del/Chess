@@ -162,7 +162,7 @@ bool ChessBoard::hasAnyPawnReachedFinalRank() const
     {
         if (boardIterator->second->pieceType() == PieceType::PAWN)
         {
-            if (boardIterator->first.dep_Rank() == 1 || boardIterator->first.dep_Rank() == 8)
+            if (boardIterator->first.rank() == Rank::R1 || boardIterator->first.rank() == Rank::R8)
             {
                 return true;
             }
