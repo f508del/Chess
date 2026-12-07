@@ -24,7 +24,7 @@ TEST_CASE("Testing that a moved piece is now only seen at its new location")
         testHarness.chessEngine().runChessEngine();
 
         CHECK(testHarness.lastKindOfPieceMoved() == PieceType::PAWN);
-        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare('a',3), ChessSquare('a',4)));
+        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare(File::A,Rank::R3), ChessSquare(File::A,Rank::R4)));
     }
     
     SECTION("Cannot make the same move twice in a row")
@@ -45,6 +45,6 @@ TEST_CASE("Testing that a moved piece is now only seen at its new location")
         testHarness.chessEngine().runChessEngine();
         
         CHECK(testHarness.lastKindOfPieceMoved() == PieceType::BISHOP);
-        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare('a',3), ChessSquare('c',5)));
+        CHECK(testHarness.lastMoveDisplayedMatches(ChessSquare(File::A,Rank::R3), ChessSquare(File::C,Rank::R5)));
     }
 }
