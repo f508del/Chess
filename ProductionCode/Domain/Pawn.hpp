@@ -26,9 +26,6 @@ public:
     bool pieceCanJumpOtherPieces() const override;
 
 private:
-    int movementDirectionForCurrentAffiliation() const;
-
-private:
     const Chess::PieceAffiliation affiliation_;
     std::map<ChessSquare, ExtendedSet<ChessSquare> > emptyBoardMoves_;
     std::map<ChessSquare, ExtendedSet<ChessSquare> > captureMoves_;

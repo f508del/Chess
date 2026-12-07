@@ -11,6 +11,7 @@
 #include <iterator>
 
 using namespace Chess;
+using namespace std;
 
 Pawn::Pawn(PieceAffiliation affiliation)
 : affiliation_(affiliation)
@@ -21,29 +22,29 @@ Pawn::Pawn(PieceAffiliation affiliation)
         for (auto fileIterator = allFilesToMove.begin(); fileIterator != allFilesToMove.end(); ++fileIterator)
         {
             ExtendedSet<ChessSquare> moves;
-            moves.insert(ChessSquare(*fileIterator, 3));
-            moves.insert(ChessSquare(*fileIterator, 4));
-            emptyBoardMoves_[ChessSquare(*fileIterator, 2)] = moves;
+            moves.insert(ChessSquare(*fileIterator, Rank::R3));
+            moves.insert(ChessSquare(*fileIterator, Rank::R4));
+            emptyBoardMoves_[ChessSquare(*fileIterator, Rank::R2)] = moves;
             
             moves.clear();
-            moves.insert(ChessSquare(*fileIterator, 4));
-            emptyBoardMoves_[ChessSquare(*fileIterator, 3)] = moves;
+            moves.insert(ChessSquare(*fileIterator, Rank::R4));
+            emptyBoardMoves_[ChessSquare(*fileIterator, Rank::R3)] = moves;
             
             moves.clear();
-            moves.insert(ChessSquare(*fileIterator, 5));
-            emptyBoardMoves_[ChessSquare(*fileIterator, 4)] = moves;
+            moves.insert(ChessSquare(*fileIterator, Rank::R5));
+            emptyBoardMoves_[ChessSquare(*fileIterator, Rank::R4)] = moves;
             
             moves.clear();
-            moves.insert(ChessSquare(*fileIterator, 6));
-            emptyBoardMoves_[ChessSquare(*fileIterator, 5)] = moves;
+            moves.insert(ChessSquare(*fileIterator, Rank::R6));
+            emptyBoardMoves_[ChessSquare(*fileIterator, Rank::R5)] = moves;
             
             moves.clear();
-            moves.insert(ChessSquare(*fileIterator, 7));
-            emptyBoardMoves_[ChessSquare(*fileIterator, 6)] = moves;
+            moves.insert(ChessSquare(*fileIterator, Rank::R7));
+            emptyBoardMoves_[ChessSquare(*fileIterator, Rank::R6)] = moves;
             
             moves.clear();
-            moves.insert(ChessSquare(*fileIterator, 8));
-            emptyBoardMoves_[ChessSquare(*fileIterator, 7)] = moves;
+            moves.insert(ChessSquare(*fileIterator, Rank::R8));
+            emptyBoardMoves_[ChessSquare(*fileIterator, Rank::R7)] = moves;
         }
     }
     else // Black pawn:
@@ -52,72 +53,96 @@ Pawn::Pawn(PieceAffiliation affiliation)
         for (auto fileIterator = allFilesToMove.begin(); fileIterator != allFilesToMove.end(); ++fileIterator)
         {
             ExtendedSet<ChessSquare> moves;
-            moves.insert(ChessSquare(*fileIterator, 5));
-            moves.insert(ChessSquare(*fileIterator, 6));
-            emptyBoardMoves_[ChessSquare(*fileIterator, 7)] = moves;
+            moves.insert(ChessSquare(*fileIterator, Rank::R5));
+            moves.insert(ChessSquare(*fileIterator, Rank::R6));
+            emptyBoardMoves_[ChessSquare(*fileIterator, Rank::R7)] = moves;
             
             moves.clear();
-            moves.insert(ChessSquare(*fileIterator, 5));
-            emptyBoardMoves_[ChessSquare(*fileIterator, 6)] = moves;
+            moves.insert(ChessSquare(*fileIterator, Rank::R5));
+            emptyBoardMoves_[ChessSquare(*fileIterator, Rank::R6)] = moves;
             
             moves.clear();
-            moves.insert(ChessSquare(*fileIterator, 4));
-            emptyBoardMoves_[ChessSquare(*fileIterator, 5)] = moves;
+            moves.insert(ChessSquare(*fileIterator, Rank::R4));
+            emptyBoardMoves_[ChessSquare(*fileIterator, Rank::R5)] = moves;
             
             moves.clear();
-            moves.insert(ChessSquare(*fileIterator, 3));
-            emptyBoardMoves_[ChessSquare(*fileIterator, 4)] = moves;
+            moves.insert(ChessSquare(*fileIterator, Rank::R3));
+            emptyBoardMoves_[ChessSquare(*fileIterator, Rank::R4)] = moves;
             
             moves.clear();
-            moves.insert(ChessSquare(*fileIterator, 2));
-            emptyBoardMoves_[ChessSquare(*fileIterator, 3)] = moves;
+            moves.insert(ChessSquare(*fileIterator, Rank::R2));
+            emptyBoardMoves_[ChessSquare(*fileIterator, Rank::R3)] = moves;
             
             moves.clear();
-            moves.insert(ChessSquare(*fileIterator, 1));
-            emptyBoardMoves_[ChessSquare(*fileIterator, 2)] = moves;
+            moves.insert(ChessSquare(*fileIterator, Rank::R1));
+            emptyBoardMoves_[ChessSquare(*fileIterator, Rank::R2)] = moves;
         }
     }
     
     // Capture moves
-    for (unsigned int rank = 2; rank <= 7; rank++)
+    vector<Rank> allValidStartingPawnRanks = allRanksIncreasingGreaterThan(Rank::R1);
+    allValidStartingPawnRanks.pop_back(); // to remove rank 8
+    
+    vector<Rank> validTargetRanks;
+    if (PieceAffiliation::WHITE_PIECE == affiliation_)
     {
+        validTargetRanks = allRanksIncreasingGreaterThan(Rank::R2);
+    }
+    else
+    {
+        validTargetRanks = allRanks();
+        validTargetRanks.pop_back();
+        validTargetRanks.pop_back();// black pawns can only capture ranks 1-6
+    }
+    
+    auto targetRankIterator = validTargetRanks.begin();
+    
+    for (auto startRankIterator = allValidStartingPawnRanks.begin(); startRankIterator != allValidStartingPawnRanks.end(); startRankIterator++)
+    {
+        if (targetRankIterator == validTargetRanks.end())
+        {
+            break;
+        }
+        
         ExtendedSet<ChessSquare> moves;
-        moves.insert(ChessSquare(File::B, rank + movementDirectionForCurrentAffiliation()));
-        captureMoves_[ChessSquare(File::A, rank)] = moves;
+        moves.insert(ChessSquare(File::B, *targetRankIterator));
+        captureMoves_[ChessSquare(File::A, *startRankIterator)] = moves;
         
         moves.clear();
-        moves.insert(ChessSquare(File::A, rank + movementDirectionForCurrentAffiliation()));
-        moves.insert(ChessSquare(File::C, rank + movementDirectionForCurrentAffiliation()));
-        captureMoves_[ChessSquare(File::B, rank)] = moves;
+        moves.insert(ChessSquare(File::A, *targetRankIterator));
+        moves.insert(ChessSquare(File::C, *targetRankIterator));
+        captureMoves_[ChessSquare(File::B, *startRankIterator)] = moves;
         
         moves.clear();
-        moves.insert(ChessSquare(File::B, rank + movementDirectionForCurrentAffiliation()));
-        moves.insert(ChessSquare(File::D, rank + movementDirectionForCurrentAffiliation()));
-        captureMoves_[ChessSquare(File::C, rank)] = moves;
+        moves.insert(ChessSquare(File::B, *targetRankIterator));
+        moves.insert(ChessSquare(File::D, *targetRankIterator));
+        captureMoves_[ChessSquare(File::C, *startRankIterator)] = moves;
         
         moves.clear();
-        moves.insert(ChessSquare(File::C, rank + movementDirectionForCurrentAffiliation()));
-        moves.insert(ChessSquare(File::E, rank + movementDirectionForCurrentAffiliation()));
-        captureMoves_[ChessSquare(File::D, rank)] = moves;
+        moves.insert(ChessSquare(File::C, *targetRankIterator));
+        moves.insert(ChessSquare(File::E, *targetRankIterator));
+        captureMoves_[ChessSquare(File::D, *startRankIterator)] = moves;
         
         moves.clear();
-        moves.insert(ChessSquare(File::D, rank + movementDirectionForCurrentAffiliation()));
-        moves.insert(ChessSquare(File::F, rank + movementDirectionForCurrentAffiliation()));
-        captureMoves_[ChessSquare(File::E, rank)] = moves;
+        moves.insert(ChessSquare(File::D, *targetRankIterator));
+        moves.insert(ChessSquare(File::F, *targetRankIterator));
+        captureMoves_[ChessSquare(File::E, *startRankIterator)] = moves;
         
         moves.clear();
-        moves.insert(ChessSquare(File::E, rank + movementDirectionForCurrentAffiliation()));
-        moves.insert(ChessSquare(File::G, rank + movementDirectionForCurrentAffiliation()));
-        captureMoves_[ChessSquare(File::F, rank)] = moves;
+        moves.insert(ChessSquare(File::E, *targetRankIterator));
+        moves.insert(ChessSquare(File::G, *targetRankIterator));
+        captureMoves_[ChessSquare(File::F, *startRankIterator)] = moves;
         
         moves.clear();
-        moves.insert(ChessSquare(File::F, rank + movementDirectionForCurrentAffiliation()));
-        moves.insert(ChessSquare(File::H, rank + movementDirectionForCurrentAffiliation()));
-        captureMoves_[ChessSquare(File::G, rank)] = moves;
+        moves.insert(ChessSquare(File::F, *targetRankIterator));
+        moves.insert(ChessSquare(File::H, *targetRankIterator));
+        captureMoves_[ChessSquare(File::G, *startRankIterator)] = moves;
         
         moves.clear();
-        moves.insert(ChessSquare(File::G, rank + movementDirectionForCurrentAffiliation()));
-        captureMoves_[ChessSquare(File::H, rank)] = moves;
+        moves.insert(ChessSquare(File::G, *targetRankIterator));
+        captureMoves_[ChessSquare(File::H, *startRankIterator)] = moves;
+        
+        targetRankIterator++;
     }
 }
 
@@ -160,15 +185,6 @@ PieceAffiliation Pawn::affiliation() const
 PieceType Pawn::pieceType() const
 {
     return PieceType::PAWN;
-}
-
-int Pawn::movementDirectionForCurrentAffiliation() const
-{
-   if (affiliation_ == PieceAffiliation::WHITE_PIECE)
-   {
-      return 1;
-   }
-   return -1;
 }
 
 bool Pawn::pieceCanJumpOtherPieces() const
