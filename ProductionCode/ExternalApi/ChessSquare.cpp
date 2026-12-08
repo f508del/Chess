@@ -82,11 +82,6 @@ ChessSquare::ChessSquare(File file, Rank rank)
     
 }
 
-bool ChessSquare::isSquareOnTheBoard() const noexcept
-{
-   return isValidFile() && isValidRank();
-}
-
 File ChessSquare::file() const noexcept
 {
     return file_;
@@ -120,16 +115,6 @@ bool ChessSquare::operator==(const ChessSquare& otherSquare) const noexcept
 bool ChessSquare::operator!=(const ChessSquare& otherSquare) const noexcept
 {
     return ((deprecatedFile_ != otherSquare.deprecatedFile_) || (deprecatedRank_ != otherSquare.deprecatedRank_));
-}
-
-bool ChessSquare::isValidFile() const noexcept
-{
-   return (deprecatedFile_ >= 'a' && deprecatedFile_ <= 'h');
-}
-
-bool ChessSquare::isValidRank() const noexcept
-{
-   return (deprecatedRank_ >= 1 && deprecatedRank_ <= 8);
 }
 
 Chess::File ChessSquare::toFile(char file) const

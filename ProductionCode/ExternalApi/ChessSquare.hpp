@@ -35,8 +35,6 @@ public:
     }
     
     ChessSquare(Chess::File file, Chess::Rank rank);
-
-    bool isSquareOnTheBoard() const noexcept;
     
     Chess::File file() const noexcept;
     Chess::Rank rank() const noexcept;
@@ -49,9 +47,6 @@ public:
     bool operator!=(const ChessSquare& otherSquare) const noexcept;
 
 private:
-    bool isValidFile() const noexcept;
-    bool isValidRank() const noexcept;
-    
     Chess::File toFile(char file) const;
     Chess::Rank toRank(unsigned int rank) const;
 
