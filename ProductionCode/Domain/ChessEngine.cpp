@@ -11,6 +11,7 @@
 #include "ChessGameHistory.hpp"
 #include "ChessMoveRequest.hpp"
 #include "ChessMoveValidator.hpp"
+#include "ChessPathCalculators.hpp"
 #include "I_ChessPiece.hpp"
 #include "I_InputSystem.hpp"
 #include "I_OutputSystem.hpp"
@@ -275,25 +276,22 @@ bool ChessEngine::pieceThreateningKingCanBeBlockedWithoutLeavingKingInThreat(con
 
 bool ChessEngine::kingCanMoveOutOfThreat(const ChessSquare& kingSquareInThreat)
 {
-    for (char file = kingSquareInThreat.dep_File() - 1; file <= kingSquareInThreat.dep_File() + 1; file++)
+    ExtendedSet<ChessSquare> potentialMoves =
+       populateAllAdjacentSquaresFromStartLocation(kingSquareInThreat.file(),kingSquareInThreat.rank());
+    for (auto potentialEscapeSquare = potentialMoves.begin(); potentialEscapeSquare != potentialMoves.end(); potentialEscapeSquare++)
     {
-        for (unsigned int rank = kingSquareInThreat.dep_Rank() - 1; rank <= kingSquareInThreat.dep_Rank() + 1; rank++)
+        InternalChessMove proposedCounterMove;
+        proposedCounterMove.addValidMoveElement(MoveElement(MoveElementAction::REMOVE_PIECE, kingSquareInThreat,
+                                                            board_->playerToMakeNextMove(),
+                                                            PieceType::KING));
+        proposedCounterMove.addValidMoveElement(MoveElement(MoveElementAction::PLACE_PIECE, *potentialEscapeSquare,
+                                                            board_->playerToMakeNextMove(), PieceType::KING));
+        bool escapeSquareCanBeMovedTo = board_->playerToMakeNextMove() == PieceAffiliation::WHITE_PIECE ?
+        !board_->whitePieceExistsAt(*potentialEscapeSquare) : !board_->blackPieceExistsAt(*potentialEscapeSquare);
+        if (escapeSquareCanBeMovedTo &&
+            !moveValidator_->movingPlayersKingWouldBeInCheckAfterApplyingProposedMove(proposedCounterMove))
         {
-            ChessSquare potentialEscapeSquare(file, rank);
-            InternalChessMove proposedCounterMove;
-            proposedCounterMove.addValidMoveElement(MoveElement(MoveElementAction::REMOVE_PIECE, kingSquareInThreat,
-                                                                board_->playerToMakeNextMove(),
-                                                                PieceType::KING));
-            proposedCounterMove.addValidMoveElement(MoveElement(MoveElementAction::PLACE_PIECE, potentialEscapeSquare,
-                                                                board_->playerToMakeNextMove(), PieceType::KING));
-            bool escapeSquareCanBeMovedTo = board_->playerToMakeNextMove() == PieceAffiliation::WHITE_PIECE ?
-            !board_->whitePieceExistsAt(potentialEscapeSquare) : !board_->blackPieceExistsAt(potentialEscapeSquare);
-            escapeSquareCanBeMovedTo = escapeSquareCanBeMovedTo && potentialEscapeSquare.isSquareOnTheBoard();
-            if (escapeSquareCanBeMovedTo &&
-                !moveValidator_->movingPlayersKingWouldBeInCheckAfterApplyingProposedMove(proposedCounterMove))
-            {
-                return true;
-            }
+            return true;
         }
     }
     
