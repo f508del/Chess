@@ -34,7 +34,6 @@ public:
         
     }
     
-    ChessSquare(Chess::File file, unsigned int rank);
     ChessSquare(Chess::File file, Chess::Rank rank);
 
     bool isSquareOnTheBoard() const noexcept;

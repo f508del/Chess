@@ -20,40 +20,6 @@ ChessSquare::ChessSquare()
 {
 }
 
-ChessSquare::ChessSquare(Chess::File file, unsigned int rank)
-: deprecatedRank_(rank)
-, file_(file)
-, rank_(toRank(rank))
-{
-    switch(file)
-    {
-        case Chess::File::A:
-            deprecatedFile_ = 'a';
-            break;
-        case Chess::File::B:
-            deprecatedFile_ = 'b';
-            break;
-        case Chess::File::C:
-            deprecatedFile_ = 'c';
-            break;
-        case Chess::File::D:
-            deprecatedFile_ = 'd';
-            break;
-        case Chess::File::E:
-            deprecatedFile_ = 'e';
-            break;
-        case Chess::File::F:
-            deprecatedFile_ = 'f';
-            break;
-        case Chess::File::G:
-            deprecatedFile_ = 'g';
-            break;
-        case Chess::File::H:
-            deprecatedFile_ = 'h';
-            break;
-    }
-}
-
 ChessSquare::ChessSquare(File file, Rank rank)
 : file_(file)
 , rank_(rank)

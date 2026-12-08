@@ -235,8 +235,13 @@ bool ChessMoveValidator::enPassantIsCurrentlyPossible() const
 
 bool ChessMoveValidator::enPassantIsBeingAttempted(const ChessMoveRequest& move) const
 {
-    unsigned int validEnPassantRank =
-    ((int)gameHistory_.mostRecentMoveStartingSquare().dep_Rank() + (int)gameHistory_.mostRecentMoveEndingSquare().dep_Rank()) / 2;
+    list<ChessSquare> intermediateSquares = board_.listOfSquaresBetweenEndPoints(gameHistory_.mostRecentMoveStartingSquare(), gameHistory_.mostRecentMoveEndingSquare());
+    if (intermediateSquares.size() != 1)
+    {
+        return false;
+    }
+    
+    Rank validEnPassantRank = intermediateSquares.front().rank();
     ChessSquare onlyValidEndingSquareForEnPassantMove(gameHistory_.mostRecentMoveStartingSquare().file(), validEnPassantRank);
     
     if (move.endingSquare() == onlyValidEndingSquareForEnPassantMove)
