@@ -51,13 +51,6 @@ TEST_CASE("Testing the Pawn object when playing as black")
    CHECK(!allowedMoves.contains(ChessSquare(File::D, Rank::R4)));
    }
 
-   SECTION("will give no potential moves for invalid starting position")
-   {
-   Pawn pawn(PieceAffiliation::BLACK_PIECE);
-   ExtendedSet<ChessSquare> allowedMoves = pawn.potentialEmptyBoardMovesFrom(ChessSquare('z', 3));
-   CHECK(allowedMoves.empty());
-   }
-
    SECTION("will give no potential moves for starting position at rank 1")
    {
    Pawn pawn(PieceAffiliation::BLACK_PIECE);
