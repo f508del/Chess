@@ -123,7 +123,7 @@ void ChessEngine::applyPromotion(Chess::PieceType type)
         return;
     }
     
-    if (gameHistory_->mostRecentMoveEndingSquare().dep_Rank() != 8 && gameHistory_->mostRecentMoveEndingSquare().dep_Rank() != 1)
+    if (gameHistory_->mostRecentMoveEndingSquare().rank() != Rank::R8 && gameHistory_->mostRecentMoveEndingSquare().rank() != Rank::R1)
     {
         outputSystem_.rejectMoveAttempt(MoveValidity::PROMOTION_NOT_LEGAL);
         return;
