@@ -9,6 +9,7 @@
 #include "InternalChessMove.hpp"
 
 using namespace Chess;
+using namespace std;
 
 ChessGameHistory::ChessGameHistory()
 {
@@ -34,13 +35,13 @@ PieceType ChessGameHistory::mostRecentMovedPiece() const
     return PieceType::NONE;
 }
 
-ChessSquare ChessGameHistory::mostRecentMoveStartingSquare() const
-{ 
+expected<ChessSquare, Chess::SquareLookupError> ChessGameHistory::mostRecentMoveStartingSquare() const
+{
     if (!internalMoveHistory_.empty())
     {
         return internalMoveHistory_.back().moveElements().front().square_;
     }
-    return ChessSquare();
+    return unexpected(SquareLookupError::SQUARE_NOT_FOUND);
 }
 
 ChessSquare ChessGameHistory::mostRecentMoveEndingSquare() const

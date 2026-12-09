@@ -6,9 +6,10 @@
 //
 
 #include "ChessPieceType.hpp"
+#include "ChessSquare.hpp"
+#include <expected>
 #include <list>
 
-class ChessSquare;
 class InternalChessMove;
 
 class ChessGameHistory
@@ -19,7 +20,7 @@ public:
     
     void recordMove(const InternalChessMove& move);
     
-    ChessSquare mostRecentMoveStartingSquare() const;
+    std::expected<ChessSquare, Chess::SquareLookupError> mostRecentMoveStartingSquare() const;
     ChessSquare mostRecentMoveEndingSquare() const;
     Chess::PieceType mostRecentMovedPiece() const;
     

@@ -223,7 +223,13 @@ list<InternalChessMove> ChessMoveValidator::findAllPotentialMovesFor(Chess::Piec
 
 bool ChessMoveValidator::enPassantIsCurrentlyPossible() const
 {
-    if (abs((int)gameHistory_.mostRecentMoveStartingSquare().dep_Rank() - (int)gameHistory_.mostRecentMoveEndingSquare().dep_Rank()) == 2)
+    expected<ChessSquare, Chess::SquareLookupError> potentialStartingSquare = gameHistory_.mostRecentMoveStartingSquare();
+    if (!potentialStartingSquare.has_value())
+    {
+        // no moves yet in the game!
+        return false;
+    }
+    if (abs((int)potentialStartingSquare->dep_Rank() - (int)gameHistory_.mostRecentMoveEndingSquare().dep_Rank()) == 2)
     {
         if (gameHistory_.mostRecentMovedPiece() == PieceType::PAWN)
         {
@@ -235,14 +241,21 @@ bool ChessMoveValidator::enPassantIsCurrentlyPossible() const
 
 bool ChessMoveValidator::enPassantIsBeingAttempted(const ChessMoveRequest& move) const
 {
-    list<ChessSquare> intermediateSquares = board_.listOfSquaresBetweenEndPoints(gameHistory_.mostRecentMoveStartingSquare(), gameHistory_.mostRecentMoveEndingSquare());
+    expected<ChessSquare, Chess::SquareLookupError> potentialStartingSquare = gameHistory_.mostRecentMoveStartingSquare();
+    if (!potentialStartingSquare.has_value())
+    {
+        // no moves yet in the game!
+        return false;
+    }
+    
+    list<ChessSquare> intermediateSquares = board_.listOfSquaresBetweenEndPoints(*potentialStartingSquare, gameHistory_.mostRecentMoveEndingSquare());
     if (intermediateSquares.size() != 1)
     {
         return false;
     }
     
     Rank validEnPassantRank = intermediateSquares.front().rank();
-    ChessSquare onlyValidEndingSquareForEnPassantMove(gameHistory_.mostRecentMoveStartingSquare().file(), validEnPassantRank);
+    ChessSquare onlyValidEndingSquareForEnPassantMove(potentialStartingSquare->file(), validEnPassantRank);
     
     if (move.endingSquare() == onlyValidEndingSquareForEnPassantMove)
     {
