@@ -21,7 +21,7 @@ public:
     void recordMove(const InternalChessMove& move);
     
     std::expected<ChessSquare, Chess::SquareLookupError> mostRecentMoveStartingSquare() const;
-    ChessSquare mostRecentMoveEndingSquare() const;
+    std::expected<ChessSquare, Chess::SquareLookupError> mostRecentMoveEndingSquare() const;
     Chess::PieceType mostRecentMovedPiece() const;
     
 private:

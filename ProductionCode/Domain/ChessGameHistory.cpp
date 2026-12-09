@@ -44,12 +44,12 @@ expected<ChessSquare, Chess::SquareLookupError> ChessGameHistory::mostRecentMove
     return unexpected(SquareLookupError::SQUARE_NOT_FOUND);
 }
 
-ChessSquare ChessGameHistory::mostRecentMoveEndingSquare() const
-{ 
+expected<ChessSquare, Chess::SquareLookupError> ChessGameHistory::mostRecentMoveEndingSquare() const
+{
     if (!internalMoveHistory_.empty())
     {
         return internalMoveHistory_.back().moveElements().back().square_;
     }
-    return ChessSquare();
+    return unexpected(SquareLookupError::SQUARE_NOT_FOUND);
 }
 

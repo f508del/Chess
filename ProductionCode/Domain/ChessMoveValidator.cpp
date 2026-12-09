@@ -229,7 +229,13 @@ bool ChessMoveValidator::enPassantIsCurrentlyPossible() const
         // no moves yet in the game!
         return false;
     }
-    if (abs((int)potentialStartingSquare->dep_Rank() - (int)gameHistory_.mostRecentMoveEndingSquare().dep_Rank()) == 2)
+    expected<ChessSquare, Chess::SquareLookupError> potentialEndingSquare = gameHistory_.mostRecentMoveEndingSquare();
+    if (!potentialEndingSquare.has_value())
+    {
+        // no moves yet in the game!
+        return false;
+    }
+    if (abs((int)potentialStartingSquare->dep_Rank() - (int)potentialEndingSquare->dep_Rank()) == 2)
     {
         if (gameHistory_.mostRecentMovedPiece() == PieceType::PAWN)
         {
@@ -248,7 +254,14 @@ bool ChessMoveValidator::enPassantIsBeingAttempted(const ChessMoveRequest& move)
         return false;
     }
     
-    list<ChessSquare> intermediateSquares = board_.listOfSquaresBetweenEndPoints(*potentialStartingSquare, gameHistory_.mostRecentMoveEndingSquare());
+    expected<ChessSquare, Chess::SquareLookupError> potentialEndingSquare = gameHistory_.mostRecentMoveEndingSquare();
+    if (!potentialEndingSquare.has_value())
+    {
+        // no moves yet in the game!
+        return false;
+    }
+    
+    list<ChessSquare> intermediateSquares = board_.listOfSquaresBetweenEndPoints(*potentialStartingSquare, *potentialEndingSquare);
     if (intermediateSquares.size() != 1)
     {
         return false;

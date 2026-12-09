@@ -115,7 +115,14 @@ void ChessEngine::attemptMove(const ChessMoveRequest& move)
 void ChessEngine::applyPromotion(Chess::PieceType type)
 {
     InternalChessMove promotionMove;
-    ChessSquare destinationOfMostRecentMove = gameHistory_->mostRecentMoveEndingSquare();
+    expected<ChessSquare, Chess::SquareLookupError> potentialEndingSquare = gameHistory_->mostRecentMoveEndingSquare();
+    if (!potentialEndingSquare.has_value())
+    {
+        // no moves yet in the game!
+        outputSystem_.rejectMoveAttempt(MoveValidity::PROMOTION_NOT_LEGAL);
+        return;
+    }
+    ChessSquare destinationOfMostRecentMove = *potentialEndingSquare;
     
     if (gameHistory_->mostRecentMovedPiece() != PieceType::PAWN)
     {
@@ -123,7 +130,7 @@ void ChessEngine::applyPromotion(Chess::PieceType type)
         return;
     }
     
-    if (gameHistory_->mostRecentMoveEndingSquare().rank() != Rank::R8 && gameHistory_->mostRecentMoveEndingSquare().rank() != Rank::R1)
+    if (destinationOfMostRecentMove.rank() != Rank::R8 && destinationOfMostRecentMove.rank() != Rank::R1)
     {
         outputSystem_.rejectMoveAttempt(MoveValidity::PROMOTION_NOT_LEGAL);
         return;
