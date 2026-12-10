@@ -21,7 +21,7 @@ enum class SquareLookupError {SQUARE_NOT_FOUND};
 class ChessSquare
 {
 public:
-    ChessSquare();
+    ChessSquare() = delete;
     template<typename T,
              typename = typename std::enable_if<
                 std::is_same<char, T>::value>::type>

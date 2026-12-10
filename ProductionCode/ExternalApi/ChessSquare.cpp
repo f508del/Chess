@@ -12,14 +12,6 @@
 
 using namespace Chess;
 
-ChessSquare::ChessSquare()
-: deprecatedFile_('\0')
-, deprecatedRank_(0)
-, file_(File::A)
-, rank_(Rank::R1)
-{
-}
-
 ChessSquare::ChessSquare(File file, Rank rank)
 : file_(file)
 , rank_(rank)
