@@ -6,6 +6,7 @@
 //
 
 #include "ChessFile.hpp"
+#include <algorithm>
 
 using namespace Chess;
 using namespace std;
@@ -82,7 +83,7 @@ vector<File> Chess::allFilesDecreasingLessThan(const File file)
     return resultFiles;
 }
 
-std::vector<File> Chess::allFilesWithinOneStepFrom(const File file)
+vector<File> Chess::allFilesWithinOneStepFrom(const File file)
 {
     switch (file)
     {
@@ -106,3 +107,41 @@ std::vector<File> Chess::allFilesWithinOneStepFrom(const File file)
     return vector<File>();
 }
 
+vector<File> Chess::allFilesBetween(const File start, const File end)
+{
+    if (start == end)
+        return {};
+    
+    bool started = false;
+    vector<File> files = allFiles();
+    vector<File> resultFiles;
+    bool willNeedReversing = false;
+    
+    for (auto fileIterator = files.begin(); fileIterator != files.end(); fileIterator++)
+    {
+        if (!started && ((start == *fileIterator) || (end == *fileIterator)))
+        {
+            started = true;
+            if (start != *fileIterator)
+            {
+                willNeedReversing = true;
+            }
+            continue;
+        }
+        if (started && ((start == *fileIterator) || (end == *fileIterator)))
+        {
+            break;
+        }
+        if (started)
+        {
+            resultFiles.push_back(*fileIterator);
+        }
+    }
+    
+    if (willNeedReversing)
+    {
+        reverse(resultFiles.begin(), resultFiles.end());
+    }
+    
+    return resultFiles;
+}

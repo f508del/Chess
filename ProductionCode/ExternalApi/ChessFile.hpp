@@ -27,4 +27,5 @@ std::vector<File> allFilesExcept(const File file);
 std::vector<File> allFilesIncreasingGreaterThan(const File file);
 std::vector<File> allFilesDecreasingLessThan(const File file);
 std::vector<File> allFilesWithinOneStepFrom(const File file);
+std::vector<File> allFilesBetween(const File start, const File end);
 }

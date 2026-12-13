@@ -28,4 +28,5 @@ std::vector<Rank> allRanksExcept(const Rank rank);
 std::vector<Rank> allRanksIncreasingGreaterThan(const Rank rank);
 std::vector<Rank> allRanksDecreasingLessThan(const Rank rank);
 std::vector<Rank> allRanksWithinOneStepFrom(const Rank rank);
+std::vector<Rank> allRanksBetween(const Rank start, const Rank end);
 }

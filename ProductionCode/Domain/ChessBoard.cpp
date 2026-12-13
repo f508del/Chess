@@ -200,8 +200,57 @@ void ChessBoard::removePieceAtSquare(const ChessSquare& square)
     touchedSquares_[square] = true;
 }
 
-std::list<ChessSquare> ChessBoard::listOfSquaresBetweenEndPoints(const ChessSquare& startSquare, const ChessSquare& endSquare) const
+list<ChessSquare> ChessBoard::listOfSquaresBetweenEndPoints(const ChessSquare& startSquare, const ChessSquare& endSquare) const
 {
+    if (startSquare == endSquare)
+    {
+        return {};
+    }
+    
+    vector<File> filesBetween = allFilesBetween(startSquare.file(), endSquare.file());
+    vector<Rank> ranksBetween = allRanksBetween(startSquare.rank(), endSquare.rank());
+    
+    bool rankDifferenceOfOne = (startSquare.rank() != endSquare.rank()) && ranksBetween.empty();
+    bool fileDifferenceOfOne = (startSquare.file() != endSquare.file()) && filesBetween.empty();
+    
+    bool moveLikeAKnight = (rankDifferenceOfOne && filesBetween.size() == 1) || (fileDifferenceOfOne && ranksBetween.size() == 1);
+    bool strictlyOneStepMovement = (ranksBetween.empty() && filesBetween.empty());
+    if (strictlyOneStepMovement || moveLikeAKnight)
+    {
+        return {};
+    }
+    
+    // Handle the case where the path is along a cardinal direction:
+    if (ranksBetween.empty())
+    {
+        ranksBetween = vector<Rank>(filesBetween.size(), startSquare.rank());
+    }
+    
+    if (filesBetween.empty())
+    {
+        filesBetween = vector<File>(ranksBetween.size(), startSquare.file());
+    }
+    
+    // formulate the path:
+    auto fileIterator = filesBetween.begin();
+    list<ChessSquare> pathBetweenEndPoints;
+    
+    for (auto rankIterator = ranksBetween.begin(); rankIterator != ranksBetween.end(); rankIterator++)
+    {
+        if (fileIterator == filesBetween.end())
+        {
+            break;
+        }
+        
+        pathBetweenEndPoints.push_back(ChessSquare(*fileIterator, *rankIterator));
+        
+        fileIterator++;
+    }
+    
+    return pathBetweenEndPoints;
+    
+    //---------OLD implementation---------------//
+    /*
     std::list<ChessSquare> pathBetweenEndPoints;
     
     int rankDifference = endSquare.dep_Rank() - startSquare.dep_Rank();
@@ -233,6 +282,7 @@ std::list<ChessSquare> ChessBoard::listOfSquaresBetweenEndPoints(const ChessSqua
         currentFile += fileIncrement;
     }
     return pathBetweenEndPoints;
+     */
 }
 
 bool ChessBoard::squaresBetweenEndPointsAreEmpty(const ChessSquare& startSquare, const ChessSquare& endSquare) const

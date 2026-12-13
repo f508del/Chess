@@ -6,6 +6,7 @@
 //
 
 #include "ChessRank.hpp"
+#include <algorithm>
 
 using namespace Chess;
 using namespace std;
@@ -104,4 +105,43 @@ std::vector<Rank> Chess::allRanksWithinOneStepFrom(const Rank rank)
             return {Rank::R7, Rank::R8};
     }
     return vector<Rank>();
+}
+
+vector<Rank> Chess::allRanksBetween(const Rank start, const Rank end)
+{
+    if (start == end)
+        return {};
+    
+    bool started = false;
+    vector<Rank> ranks = allRanks();
+    vector<Rank> resultRanks;
+    bool willNeedReversing = false;
+    
+    for (auto rankIterator = ranks.begin(); rankIterator != ranks.end(); rankIterator++)
+    {
+        if (!started && ((start == *rankIterator) || (end == *rankIterator)))
+        {
+            started = true;
+            if (start != *rankIterator)
+            {
+                willNeedReversing = true;
+            }
+            continue;
+        }
+        if (started && ((start == *rankIterator) || (end == *rankIterator)))
+        {
+            break;
+        }
+        if (started)
+        {
+            resultRanks.push_back(*rankIterator);
+        }
+    }
+    
+    if (willNeedReversing)
+    {
+        reverse(resultRanks.begin(), resultRanks.end());
+    }
+    
+    return resultRanks;
 }
