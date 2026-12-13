@@ -22,17 +22,6 @@ class ChessSquare
 {
 public:
     ChessSquare() = delete;
-    template<typename T,
-             typename = typename std::enable_if<
-                std::is_same<char, T>::value>::type>
-    ChessSquare(T file, unsigned int rank)
-    : deprecatedFile_(std::tolower(file))
-    , deprecatedRank_(rank)
-    , file_(toFile(std::tolower(file)))
-    , rank_(toRank(rank))
-    {
-        
-    }
     
     ChessSquare(Chess::File file, Chess::Rank rank);
     
