@@ -248,41 +248,6 @@ list<ChessSquare> ChessBoard::listOfSquaresBetweenEndPoints(const ChessSquare& s
     }
     
     return pathBetweenEndPoints;
-    
-    //---------OLD implementation---------------//
-    /*
-    std::list<ChessSquare> pathBetweenEndPoints;
-    
-    int rankDifference = endSquare.dep_Rank() - startSquare.dep_Rank();
-    int fileDifference = endSquare.dep_File() - startSquare.dep_File();
-    
-    // Will yield an increment of -1, 0, or 1 only.
-    int rankIncrement = (rankDifference == 0) ? 0 : (rankDifference / abs(rankDifference));
-    int fileIncrement = (fileDifference == 0) ? 0 : (fileDifference / abs(fileDifference));
-    
-    // handle the case for knight moves: (basically fancy math to avoid infinite loop below when checking knight moves)
-    if (rankDifference * fileDifference != 0) // ignore pieces that move cardinal directions to avoid divide by zero
-    {
-        if (abs(rankDifference / fileDifference) == 2) // only knight moves have this ratio
-        {
-            rankIncrement *= 2;
-        }
-        if (abs(fileDifference / rankDifference) == 2) // this is the other half of possible knight moves
-        {
-            fileIncrement *= 2;
-        }
-    }
-    
-    unsigned int currentRank = startSquare.dep_Rank() + rankIncrement;
-    char currentFile = startSquare.dep_File() + fileIncrement;
-    while ((currentRank != endSquare.dep_Rank()) || (currentFile != endSquare.dep_File()))
-    {
-        pathBetweenEndPoints.push_back(ChessSquare(currentFile, currentRank));
-        currentRank += rankIncrement;
-        currentFile += fileIncrement;
-    }
-    return pathBetweenEndPoints;
-     */
 }
 
 bool ChessBoard::squaresBetweenEndPointsAreEmpty(const ChessSquare& startSquare, const ChessSquare& endSquare) const
