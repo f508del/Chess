@@ -272,7 +272,7 @@ bool ChessMoveValidator::enPassantIsBeingAttempted(const ChessMoveRequest& move)
     
     if (move.endingSquare() == onlyValidEndingSquareForEnPassantMove)
     {
-        if (abs(move.startingSquare().dep_File() - move.endingSquare().dep_File()) == 1)
+        if (move.startingSquare().file() != move.endingSquare().file())
         {
             if (board_.pieceAt(move.startingSquare())->pieceType() == PieceType::PAWN)
             {
