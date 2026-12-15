@@ -16,34 +16,6 @@ ChessSquare::ChessSquare(File file, Rank rank)
 : file_(file)
 , rank_(rank)
 {
-    switch(file)
-    {
-        case File::A:
-            deprecatedFile_ = 'a';
-            break;
-        case File::B:
-            deprecatedFile_ = 'b';
-            break;
-        case File::C:
-            deprecatedFile_ = 'c';
-            break;
-        case File::D:
-            deprecatedFile_ = 'd';
-            break;
-        case File::E:
-            deprecatedFile_ = 'e';
-            break;
-        case File::F:
-            deprecatedFile_ = 'f';
-            break;
-        case File::G:
-            deprecatedFile_ = 'g';
-            break;
-        case File::H:
-            deprecatedFile_ = 'h';
-            break;
-    }
-
     switch(rank)
     {
         case Rank::R1:
@@ -84,11 +56,6 @@ Rank ChessSquare::rank() const noexcept
     return rank_;
 }
 
-char ChessSquare::dep_File() const noexcept
-{
-   return deprecatedFile_;
-}
-
 unsigned int ChessSquare::dep_Rank() const noexcept
 {
    return deprecatedRank_;
@@ -96,15 +63,15 @@ unsigned int ChessSquare::dep_Rank() const noexcept
 
 bool ChessSquare::operator<(const ChessSquare& otherSquare) const noexcept
 {
-    return std::tie(deprecatedFile_, deprecatedRank_) < std::tie(otherSquare.deprecatedFile_, otherSquare.deprecatedRank_);
+    return std::tie(file_, rank_) < std::tie(otherSquare.file_, otherSquare.rank_);
 }
 
 bool ChessSquare::operator==(const ChessSquare& otherSquare) const noexcept
 {
-    return ((deprecatedFile_ == otherSquare.deprecatedFile_) && (deprecatedRank_ == otherSquare.deprecatedRank_));
+    return ((file_ == otherSquare.file_) && (rank_ == otherSquare.rank_));
 }
 
 bool ChessSquare::operator!=(const ChessSquare& otherSquare) const noexcept
 {
-    return ((deprecatedFile_ != otherSquare.deprecatedFile_) || (deprecatedRank_ != otherSquare.deprecatedRank_));
+    return ((file_ != otherSquare.file_) || (rank_ != otherSquare.rank_));
 }

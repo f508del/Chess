@@ -17,7 +17,6 @@ namespace Chess
 enum class SquareLookupError {SQUARE_NOT_FOUND};
 }
 
-// Note: file() will return a lower case form of whatever file char was given.
 class ChessSquare
 {
 public:
@@ -28,7 +27,6 @@ public:
     Chess::File file() const noexcept;
     Chess::Rank rank() const noexcept;
 
-    char dep_File() const noexcept;
     unsigned int dep_Rank() const noexcept;
 
     bool operator< (const ChessSquare& otherSquare) const noexcept;
