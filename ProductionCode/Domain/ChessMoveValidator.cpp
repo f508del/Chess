@@ -11,6 +11,7 @@
 #include "ChessBoard.hpp"
 #include "ChessGameHistory.hpp"
 #include "ChessMoveRequest.hpp"
+#include "ChessPathCalculators.hpp"
 #include "ChessSquare.hpp"
 #include "I_ChessPiece.hpp"
 #include "InternalChessMove.hpp"
@@ -237,9 +238,11 @@ bool ChessMoveValidator::enPassantIsCurrentlyPossible() const
         // no moves yet in the game!
         return false;
     }
-    if (abs((int)potentialStartingSquare->dep_Rank() - (int)potentialEndingSquare->dep_Rank()) == 2)
+
+    if (gameHistory_.mostRecentMovedPiece() == PieceType::PAWN)
     {
-        if (gameHistory_.mostRecentMovedPiece() == PieceType::PAWN)
+        // Check if moving more than one step:
+        if (!populateAllAdjacentSquaresFromStartLocation(potentialStartingSquare->file(), potentialStartingSquare->rank()).contains(*potentialEndingSquare))
         {
             return true;
         }
