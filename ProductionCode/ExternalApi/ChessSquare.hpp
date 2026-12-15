@@ -27,15 +27,11 @@ public:
     Chess::File file() const noexcept;
     Chess::Rank rank() const noexcept;
 
-    unsigned int dep_Rank() const noexcept;
-
     bool operator< (const ChessSquare& otherSquare) const noexcept;
     bool operator==(const ChessSquare& otherSquare) const noexcept;
     bool operator!=(const ChessSquare& otherSquare) const noexcept;
 
 private:
-    unsigned int deprecatedRank_;
-    
     Chess::File file_;
     Chess::Rank rank_;
 };

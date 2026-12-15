@@ -12,8 +12,4 @@ This is meant as a simple backlog of what refactorings and features are upcoming
  3. Add simple "display" by outputting the current position in Forsyth-Edwards notation.
  4. Add game logging in algebraic notation.
  5. BUGFIX: update pieceThreateningKingCanBeBlockedWithoutLeavingKingInThreat so that it can handle the case of needing to check multiple blockers, in case some of them are pinned. 
- 
- AI improvements:
- Consider strong types for file and rank
-    • Introduce enum class File : uint8_t { A, B, C, D, E, F, G, H }; and enum class Rank : uint8_t { R1, ..., R8 }; to eliminate invalid states at compile time. Provide conversion helpers from SAN/coordinate strings.
 */

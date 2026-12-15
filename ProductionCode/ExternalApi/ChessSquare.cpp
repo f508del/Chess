@@ -16,34 +16,6 @@ ChessSquare::ChessSquare(File file, Rank rank)
 : file_(file)
 , rank_(rank)
 {
-    switch(rank)
-    {
-        case Rank::R1:
-            deprecatedRank_ = 1;
-            break;
-        case Rank::R2:
-            deprecatedRank_ = 2;
-            break;
-        case Rank::R3:
-            deprecatedRank_ = 3;
-            break;
-        case Rank::R4:
-            deprecatedRank_ = 4;
-            break;
-        case Rank::R5:
-            deprecatedRank_ = 5;
-            break;
-        case Rank::R6:
-            deprecatedRank_ = 6;
-            break;
-        case Rank::R7:
-            deprecatedRank_ = 7;
-            break;
-        case Rank::R8:
-            deprecatedRank_ = 8;
-            break;
-    }
-    
 }
 
 File ChessSquare::file() const noexcept
@@ -54,11 +26,6 @@ File ChessSquare::file() const noexcept
 Rank ChessSquare::rank() const noexcept
 {
     return rank_;
-}
-
-unsigned int ChessSquare::dep_Rank() const noexcept
-{
-   return deprecatedRank_;
 }
 
 bool ChessSquare::operator<(const ChessSquare& otherSquare) const noexcept
