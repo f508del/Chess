@@ -34,7 +34,6 @@ public:
     bool operator!=(const ChessSquare& otherSquare) const noexcept;
 
 private:
-    char deprecatedFile_;
     unsigned int deprecatedRank_;
     
     Chess::File file_;
