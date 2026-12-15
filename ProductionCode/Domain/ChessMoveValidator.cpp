@@ -109,7 +109,9 @@ InternalChessMove ChessMoveValidator::validateMove(const ChessMoveRequest& curre
     
     InternalChessMove potentiallyValidMove = assembleValidMove(currentMove);
     
-    if ((currentPiece->pieceType() == PieceType::KING) && (abs(currentMove.startingSquare().dep_File() - currentMove.endingSquare().dep_File()) == 2))
+    if ((currentPiece->pieceType() == PieceType::KING) &&
+        (currentMove.startingSquare().file() == File::E) &&
+        (currentMove.endingSquare().file() == File::G || currentMove.endingSquare().file() == File::C))
     {
         File rookStartingFile = currentMove.endingSquare().file() == File::G ? File::H : File::A;
         File rookEndingFile = rookStartingFile == File::H ? File::F : File::D;
