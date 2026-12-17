@@ -28,7 +28,8 @@ constexpr unsigned int MAX_ALLOWABLE_CONSECUTIVE_INVALID_MOVE_ATTEMPTS = 10u;
 ChessEngine::ChessEngine(I_InputSystem& whiteInputSystem,
                          I_InputSystem& blackInputSystem,
                          I_OutputSystem& outputSystem)
-: whiteInputSystem_(whiteInputSystem)
+: engineMode_(EngineMode::IN_MENU)
+, whiteInputSystem_(whiteInputSystem)
 , blackInputSystem_(blackInputSystem)
 , outputSystem_(outputSystem)
 , board_(new ChessBoard())
@@ -74,6 +75,7 @@ void ChessEngine::resetForNewGame()
     board_->resetBoard();
     outputSystem_.resetUxForNewGame();
     consecutiveInvalidMoveAttemptCounter_ = 0;
+    engineMode_ = EngineMode::IN_GAME;
 }
 
 void ChessEngine::endEventLoop()
@@ -83,6 +85,11 @@ void ChessEngine::endEventLoop()
 
 void ChessEngine::attemptMove(const ChessMoveRequest& move)
 {
+    if (EngineMode::IN_GAME != engineMode_)
+    {
+        return;
+    }
+    
     InternalChessMove validatedMove = moveValidator_->validateMove(move);
     if (!validatedMove.isValid())
     {

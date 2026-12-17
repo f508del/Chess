@@ -25,12 +25,12 @@
 
 int main(int /*argc*/, char** /*argv*/)
 {
-    RandomAi aiPlayer(Chess::PieceAffiliation::WHITE_PIECE);
+    RandomAi aiPlayer(Chess::PieceAffiliation::BLACK_PIECE);
     TerminalBasedHumanChessPlayer humanPlayer;
 
     OutputSystemMuxer outputMuxer({&aiPlayer, &humanPlayer});
     
-	ChessEngine engine(aiPlayer, humanPlayer, outputMuxer);
+	ChessEngine engine(humanPlayer, aiPlayer, outputMuxer);
 
 	engine.runChessEngine();
 	

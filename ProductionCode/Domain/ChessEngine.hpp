@@ -48,6 +48,14 @@ private:
     bool playerHasNoLegalMove(Chess::PieceAffiliation playerColor);
     
 private:
+    enum class EngineMode
+    {
+        IN_MENU,
+        IN_GAME
+    };
+    
+private:
+    EngineMode engineMode_;
     I_InputSystem& whiteInputSystem_;
     I_InputSystem& blackInputSystem_;
     I_OutputSystem& outputSystem_;

@@ -145,6 +145,18 @@ TEST_CASE("Testing the validation of the user's opening move when invalid")
    {
        runTestWithMoveThatAttemptsToMoveAPieceThatCantCurrentlyMoveToThatSquare("c2d3");
    }
+    
+    SECTION("Will deny an otherwise valid opening move if a new game has not been requested")
+    {
+        string moveString("d2d3");
+        ChessEngineTestHarness testHarness;
+        testHarness.setSimpleInputSequence({moveString, "q"});
+        
+        testHarness.chessEngine().runChessEngine();
+        
+        ChessMoveRequest expectedMove(moveString);
+        CHECK(!testHarness.lastMoveDisplayedMatches(expectedMove.startingSquare(), expectedMove.endingSquare()));
+    }
 }
 
 TEST_CASE("Testing the validation of the user's opening move when valid")
