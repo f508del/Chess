@@ -7,9 +7,8 @@
  * \author  Trevor Phillips 
  * \date    2008/12/16
  *
- * Copyright 2008 ET Solutions. This software is open source, and falls under
- * the GPL. Any modification, expansion or linking to this code remains under
- * the GPL.
+ * Copyright 2008 Trevor Phillips. This software is open source, and falls under
+ * the MIT license https://mit-license.org/.
  *
  ******************************************************************************
  */
